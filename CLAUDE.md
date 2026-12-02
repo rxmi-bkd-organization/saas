@@ -31,3 +31,17 @@
 ## Code style
 
 - Always assign intermediate objects to a named local variable before passing them to a call or returning them; do not nest object creation inline in call arguments.
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues (`rxmi-bkd-organization/saas`) via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
