@@ -20,8 +20,11 @@ npm install
 | ----------------- | ------------------------------------- |
 | `npm start`       | Expo dev server (QR code for Expo Go) |
 | `npm run ios`     | iOS simulator                         |
+| `npm run ios:device` | Native build installed on a connected iPhone (`expo run:ios --device`; needs Xcode and a signing team) |
 | `npm run android` | Android emulator                      |
 | `npm run lint`    | Lint with `expo lint`                 |
+| `npm run format` | Format `src/` with Prettier (config in `application/.prettierrc`) |
+| `npm run format:check` | Check formatting without writing, for CI |
 
 ## Structure
 
