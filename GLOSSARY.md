@@ -1,0 +1,25 @@
+# SaaS
+
+A SaaS platform where Users authenticate from a web frontend or a mobile application.
+
+## Language
+
+**User**:
+A person with an account on the platform, holding a Role.
+_Avoid_: Account, member
+
+**Web Client**:
+The browser frontend, which keeps a User logged in through a Session.
+_Avoid_: Frontend app, website
+
+**Mobile Client**:
+The Expo application, which keeps a User logged in by presenting an Access Token on each request.
+_Avoid_: Mobile app, native app
+
+**Session**:
+The server-side login state of a User on the Web Client.
+_Avoid_: Cookie, login
+
+**Access Token**:
+The short-lived credential issued to a Mobile Client at login to prove which User is calling and with which Role. When it expires, the User logs in again.
+_Avoid_: JWT, bearer, auth token

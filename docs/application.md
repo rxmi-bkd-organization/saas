@@ -20,11 +20,51 @@ npm install
 | ----------------- | ------------------------------------- |
 | `npm start`       | Expo dev server (QR code for Expo Go) |
 | `npm run ios`     | iOS simulator                         |
+| `npm run ios:device` | Native build installed on a connected iPhone (`expo run:ios --device`; needs Xcode and a signing team) |
 | `npm run android` | Android emulator                      |
 | `npm run lint`    | Lint with `expo lint`                 |
+| `npm run format` | Format `src/` with Prettier (config in `application/.prettierrc`) |
+| `npm run format:check` | Check formatting without writing, for CI |
+
+## Configuration
+
+The backend URL comes from the `EXPO_PUBLIC_API_BASE_URL` environment variable. There is no default: if it is missing, the app throws at startup.
+
+Copy the example and adjust it (`.env.local` is git-ignored):
+
+```bash
+cd application
+cp .env.local.example .env.local
+```
+
+`localhost` does not reach the backend from a simulator or a device:
+
+| Target               | Value                                              |
+| -------------------- | -------------------------------------------------- |
+| iOS simulator        | `http://localhost:8080` works, or the LAN IP       |
+| Android emulator     | `http://10.0.2.2:8080` (host alias)                |
+| Physical device      | `http://<LAN IP of your machine>:8080`             |
+
+Restart the dev server (`npm start`) after changing the file.
+
+## Authentication
+
+- A User logs in with email and password against `POST /api/v1/public/mobile/security/login`, which returns an Access Token. There is no refresh token: when it expires, the User logs in again.
+- The Access Token is stored in secure device storage (`expo-secure-store`) and held in memory. The password is never stored.
+- The auth store (`src/features/auth/auth-store.ts`, built on Zustand) owns two flags, `isLoading` (true until the startup check has finished) and `isAuthenticated`, plus the current User, `restore` (the startup check), `signIn` and `signOut`. There is no provider: components read it with selectors (`useAuthStore((state) => state.user)`) and code outside React can use `useAuthStore.getState()`. The Access Token is not in the store; secure storage stays its only source.
+- Routes are gated with Expo Router protected routes: the `(auth)` group (`login`) for signed-out Users, the `(app)` group for signed-in Users. Deep links to the gated area are refused while signed out. The splash screen stays visible while `isLoading` is true.
+- The HTTP client (`src/shared/api/backend.ts`, built on axios) owns the base URL and attaches the `Authorization: Bearer` header read directly from the secure token storage (`src/shared/storage/token-storage.ts`) on each request, so storage is the single source of truth. It exports the configured axios `backend` instance; feature API files call it directly and always return the axios response (`AxiosResponse<T>`); callers read `.data`. Each feature owns its endpoints in a `<feature>-api.ts` file and its types in `models/`, one file per model. Each error class has its own file in `src/shared/api/errors/` (`ApiError`, `NetworkError`). To add an endpoint, add a typed function in the owning feature's API file. There is no global 401 handling: only the startup check clears the session on a 401.
+- At startup the stored token is checked with `GET /api/v1/mobile/users/me`. A 401 deletes it; any other failure (such as an unreachable server) keeps it and leaves the User signed out on the login screen. There is no retry screen.
+- The gated area shows the User's profile (from the current-user endpoint) and a log out action. Logging out deletes the stored token; it is client-only.
+- Login errors: invalid credentials (401), disabled account (403), too many attempts (429), unreachable server, and a generic fallback.
 
 ## Structure
 
 - `src/`: application source (file-based routing via Expo Router)
+  - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens, each with its own `_layout.tsx`
+  - `src/features/`: one folder per feature, each with its API file, `models/` (one file per model) and feature code
+    - `auth/`: auth store, `screens/` (login), login API, `models/`
+    - `users/`: `screens/` (profile), current-user API, `models/` (`User`, `Role`)
+  - `src/shared/`: code used by several features (HTTP client, error classes in `api/`, token storage in `storage/`, configuration)
 - `assets/`: images and static assets
 - `app.json`: Expo configuration
