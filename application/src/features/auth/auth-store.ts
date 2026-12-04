@@ -1,8 +1,8 @@
 import { create } from "zustand";
 
-import { ApiError } from "@/shared/api/errors/api-error";
-import { fetchCurrentUser } from "@/features/users/users-api";
 import type { User } from "@/features/users/models/user";
+import { fetchCurrentUser } from "@/features/users/users-api";
+import { ApiError } from "@/shared/api/errors/api-error";
 import { deleteAccessToken, readAccessToken, saveAccessToken } from "@/shared/storage/token-storage";
 
 import { login } from "./auth-api";
