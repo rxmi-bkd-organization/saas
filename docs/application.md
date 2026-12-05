@@ -22,6 +22,7 @@ npm install
 | `npm run ios`     | iOS simulator                         |
 | `npm run ios:device` | Native build installed on a connected iPhone (`expo run:ios --device`; needs Xcode and a signing team) |
 | `npm run android` | Android emulator                      |
+| `npm run prebuild` | Generate the native `ios/` and `android/` projects (`expo prebuild`; both folders are git-ignored) |
 | `npm run lint`    | Lint with `expo lint`                 |
 | `npm run format` | Format `src/` with Prettier (config in `application/.prettierrc`), which also sorts imports (`@trivago/prettier-plugin-sort-imports`: third-party, then `@/`, then relative, one blank line between groups) |
 | `npm run format:check` | Check formatting without writing, for CI |
