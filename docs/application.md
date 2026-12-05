@@ -53,11 +53,12 @@ Restart the dev server with `npx expo start -c` after changing an env file: the 
 - A User logs in with email and password against `POST /api/v1/public/mobile/security/login`, which returns an Access Token. There is no refresh token: when it expires, the User logs in again.
 - The Access Token is stored in secure device storage (`expo-secure-store`) and held in memory. The password is never stored.
 - The auth store (`src/features/auth/auth-store.ts`, built on Zustand) owns the `isAuthenticated` flag, plus the current User, `restore` (the startup check), `signIn` and `signOut`. There is no provider: components read it with selectors (`useAuthStore((state) => state.user)`) and code outside React can use `useAuthStore.getState()`. The Access Token is not in the store; secure storage stays its only source.
-- Routes are gated with Expo Router protected routes: the `(auth)` group (`login`) for signed-out Users, the `(app)` group for signed-in Users. Deep links to the gated area are refused while signed out. The splash screen stays visible until the root layout (`src/app/_layout.tsx`) has restored the stored Access Token check and the stored language.
+- Routes are gated with Expo Router protected routes: the `(auth)` group (`login`, `forgot-password`) for signed-out Users, the `(app)` group for signed-in Users. Deep links to the gated area are refused while signed out. The splash screen stays visible until the root layout (`src/app/_layout.tsx`) has restored the stored Access Token check and the stored language.
 - The HTTP client (`src/shared/api/backend.ts`, built on axios) owns the base URL and attaches the `Authorization: Bearer` header read directly from the secure token storage (`src/shared/storage/token-storage.ts`) on each request, so storage is the single source of truth. It exports the configured axios `backend` instance; feature API files call it directly and always return the axios response (`AxiosResponse<T>`); callers read `.data`. Each feature owns its endpoints in a `<feature>-api.ts` file and its types in `models/`, one file per model. Each error class has its own file in `src/shared/api/errors/` (`ApiError`, `NetworkError`). To add an endpoint, add a typed function in the owning feature's API file. There is no global 401 handling: only the startup check clears the session on a 401.
 - At startup the stored token is checked with `GET /api/v1/mobile/users/me`. A 401 deletes it; any other failure (such as an unreachable server) keeps it and leaves the User signed out on the login screen. There is no retry screen.
 - The gated area shows the User's profile (from the current-user endpoint) and a log out action. Logging out deletes the stored token; it is client-only.
 - Any login failure shows one generic error message; the screen does not tell failure causes apart.
+- Password Reset: the login screen links to `forgot-password`, where the User enters an email and the app calls `POST /api/v1/public/mobile/security/send-forgotten-password-email` (the mobile twin of the web endpoint: same behavior, but outside the web chain that enforces CSRF). The email contains a link to the Web Client, where the User chooses the new password; the Mobile Client has no reset screen and no deep link. Any failure shows one generic error message; the screen does not tell failure causes apart. Success shows a confirmation naming the email.
 
 ## Internationalization
 
@@ -74,7 +75,7 @@ Restart the dev server with `npx expo start -c` after changing an env file: the 
 - `src/`: application source (file-based routing via Expo Router)
   - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens (`profile`, with `index` redirecting `/` to it), each with its own `_layout.tsx`
   - `src/features/`: one folder per feature, each with its API file, `models/` (one file per model) and feature code
-    - `auth/`: auth store, `screens/` (login), login API, `models/`
+    - `auth/`: auth store, `screens/` (login, forgot password), login API, `models/`
     - `internationalization/`: i18next setup, translations (`locales/`), supported languages, language store and storage, and `components/` with the `LanguagePicker` used on the login and profile screens
     - `users/`: `screens/` (profile), current-user API, `models/` (`User`, `Role`)
   - `src/shared/`: code used by several features (HTTP client, error classes in `api/`, token storage in `storage/`, configuration)

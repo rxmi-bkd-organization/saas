@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -52,6 +53,7 @@ export function LoginScreen() {
       <Pressable disabled={!canSubmit} onPress={submit}>
         <Text>{t("auth.login.submit")}</Text>
       </Pressable>
+      <Link href="/forgot-password">{t("auth.login.forgotPassword")}</Link>
       <LanguagePicker />
     </View>
   );
