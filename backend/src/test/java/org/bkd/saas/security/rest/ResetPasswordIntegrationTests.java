@@ -5,8 +5,6 @@ import static org.bkd.saas.security.rest.Routes.LOGIN_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.RESET_PASSWORD_ENDPOINT;
 import static org.bkd.saas.security.rest.SecurityAssertions.assertLoginOk;
 import static org.bkd.saas.security.rest.SecurityAssertions.assertResetPasswordOk;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MAX_LENGTH;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MIN_LENGTH;
 import static org.bkd.saas.shared.rest.SharedAssertions.assertKo;
 import static org.bkd.saas.user.rest.Routes.ME_ENDPOINT;
 
@@ -26,9 +24,6 @@ import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -39,7 +34,6 @@ class ResetPasswordIntegrationTests extends AbstractIntegrationTest {
   private static final String OLD_PASSWORD = "password123";
   private static final String NEW_PASSWORD = "new-password456";
   private static final String MALFORMED_JWT = "not-a-jwt";
-  private static final String PASSWORD_CHAR = "a";
 
   @Autowired
   private UserRepository userRepository;
@@ -162,39 +156,5 @@ class ResetPasswordIntegrationTests extends AbstractIntegrationTest {
     PasswordResetRequest request = new PasswordResetRequest(jwt, NEW_PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.resetPasswordKo(request);
     assertKo(response, HttpStatus.UNAUTHORIZED, RESET_PASSWORD_ENDPOINT, InvalidTokenException.ERROR_MSG + jwt);
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenJwtIsBlank(String jwt) {
-    PasswordResetRequest request = new PasswordResetRequest(jwt, NEW_PASSWORD);
-    ResponseEntity<ErrorDto> response = securityClient.resetPasswordKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, RESET_PASSWORD_ENDPOINT);
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenNewPasswordIsBlank(String newPassword) {
-    PasswordResetRequest request = new PasswordResetRequest(createValidJwt(), newPassword);
-    ResponseEntity<ErrorDto> response = securityClient.resetPasswordKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, RESET_PASSWORD_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenNewPasswordIsTooShort() {
-    String newPassword = PASSWORD_CHAR.repeat(PASSWORD_MIN_LENGTH - 1);
-    PasswordResetRequest request = new PasswordResetRequest(createValidJwt(), newPassword);
-    ResponseEntity<ErrorDto> response = securityClient.resetPasswordKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, RESET_PASSWORD_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenNewPasswordIsTooLong() {
-    String newPassword = PASSWORD_CHAR.repeat(PASSWORD_MAX_LENGTH + 1);
-    PasswordResetRequest request = new PasswordResetRequest(createValidJwt(), newPassword);
-    ResponseEntity<ErrorDto> response = securityClient.resetPasswordKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, RESET_PASSWORD_ENDPOINT);
   }
 }

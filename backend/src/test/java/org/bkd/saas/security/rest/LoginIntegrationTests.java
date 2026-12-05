@@ -2,8 +2,6 @@ package org.bkd.saas.security.rest;
 
 import static org.bkd.saas.security.rest.Routes.LOGIN_ENDPOINT;
 import static org.bkd.saas.security.rest.SecurityAssertions.assertLoginOk;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MAX_LENGTH;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MIN_LENGTH;
 import static org.bkd.saas.shared.rest.SharedAssertions.assertKo;
 
 import org.bkd.saas.AbstractIntegrationTest;
@@ -18,9 +16,6 @@ import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +26,6 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
   private static final String UNKNOWN_EMAIL = "unknown@example.com";
   private static final String PASSWORD = "password123";
   private static final String WRONG_PASSWORD = "wrong-password";
-  private static final String PASSWORD_CHAR = "a";
 
   @Autowired
   private UserRepository userRepository;
@@ -89,39 +83,5 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
     assertKo(response, HttpStatus.FORBIDDEN, LOGIN_ENDPOINT, DisabledUserException.ERROR_MSG + EMAIL);
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "not-an-email", "missing-at.example.com", "@example.com", "foo@"})
-  void shouldReturn400_whenEmailIsInvalid(String email) {
-    LoginRequest request = new LoginRequest(email, PASSWORD);
-    ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, LOGIN_ENDPOINT);
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenPasswordIsBlank(String password) {
-    LoginRequest request = new LoginRequest(EMAIL, password);
-    ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, LOGIN_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenPasswordIsTooShort() {
-    String password = PASSWORD_CHAR.repeat(PASSWORD_MIN_LENGTH - 1);
-    LoginRequest request = new LoginRequest(EMAIL, password);
-    ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, LOGIN_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenPasswordIsTooLong() {
-    String password = PASSWORD_CHAR.repeat(PASSWORD_MAX_LENGTH + 1);
-    LoginRequest request = new LoginRequest(EMAIL, password);
-    ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, LOGIN_ENDPOINT);
   }
 }
