@@ -5,22 +5,23 @@ All workflows live in `.github/workflows/`. For the server and secrets setup, se
 | Workflow | File | Runs on | Purpose |
 |---|---|---|---|
 | test | `test.yml` | pull request, push to `develop`, called by `build and deploy` | Backend `./mvnw verify`, frontend `npm run build` |
-| format and lint | `format-and-lint.yml` | pull request, push to `develop`, called by `build and deploy` | Backend `spotless:check`, frontend `format:check` and `lint:check` |
-| changes | `changes.yml` | called by `test` and `format and lint` | Detects which side of the repo changed |
+| format and lint | `format-and-lint.yml` | pull request, push to `develop`, called by `build and deploy` | Backend `spotless:check`, frontend and application `format:check` and `lint:check` |
+| changes | `changes.yml` | called by `test` and `format and lint` | Detects which part of the repo changed |
 | build and deploy | `build-and-deploy.yml` | manual run | Builds and pushes the images, then copies the compose files to the server (containers are restarted manually) |
 
 ## Change detection
 
-`changes.yml` uses `dorny/paths-filter` and outputs two booleans:
+`changes.yml` uses `dorny/paths-filter` and outputs three booleans:
 
 | Output | `true` when these paths change |
 |---|---|
 | `backend` | `backend/**`, `.github/workflows/**` |
 | `frontend` | `frontend/**`, `.github/workflows/**` |
+| `application` | `application/**`, `.github/workflows/**` |
 
-In `test` and `format and lint`, the `backend` job runs only if `backend` is `true`, and the `frontend` job only if `frontend` is `true`. A change that touches neither (docs, `.claude/**`, root files) skips both jobs, and the run still ends green.
+In `test` and `format and lint`, each job runs only if its own output is `true`. `test` has no `application` job, so `application` only matters in `format and lint`. A change that touches none of them (docs, `.claude/**`, root files) skips both jobs, and the run still ends green.
 
-Editing any file in `.github/workflows/` runs both sides.
+Editing any file in `.github/workflows/` runs every side.
 
 ## Build and deploy
 
