@@ -1,3 +1,6 @@
-import { ProfileScreen } from "@/features/users/screens/profile-screen";
+import { Redirect } from "expo-router";
 
-export default ProfileScreen;
+// The app opens on "/", which has no screen of its own: it leads to the profile.
+export default function Index() {
+  return <Redirect href="/profile" />;
+}

@@ -31,12 +31,12 @@ npm install
 
 The backend URL comes from the `EXPO_PUBLIC_API_BASE_URL` environment variable. There is no default: if it is missing, the app throws at startup.
 
-Copy the example and adjust it (`.env.local` is git-ignored):
+Two committed files hold the values, and Expo picks one by mode (they contain no secrets: `EXPO_PUBLIC_*` values are inlined in the bundle and readable by anyone):
 
-```bash
-cd application
-cp .env.local.example .env.local
-```
+- `application/.env.development`: used by `npm start` (the local backend).
+- `application/.env.production`: used by production-mode runs and builds (`expo start --no-dev`, `expo export`, EAS builds). Set it to the real backend URL, which must be HTTPS.
+
+To target another backend (for example your LAN IP on a physical device), edit `.env.development`; do not commit that change.
 
 `localhost` does not reach the backend from a simulator or a device:
 
@@ -46,7 +46,7 @@ cp .env.local.example .env.local
 | Android emulator     | `http://10.0.2.2:8080` (host alias)                |
 | Physical device      | `http://<LAN IP of your machine>:8080`             |
 
-Restart the dev server (`npm start`) after changing the file.
+Restart the dev server with `npx expo start -c` after changing an env file: the values are inlined and cached.
 
 ## Authentication
 
@@ -57,7 +57,7 @@ Restart the dev server (`npm start`) after changing the file.
 - The HTTP client (`src/shared/api/backend.ts`, built on axios) owns the base URL and attaches the `Authorization: Bearer` header read directly from the secure token storage (`src/shared/storage/token-storage.ts`) on each request, so storage is the single source of truth. It exports the configured axios `backend` instance; feature API files call it directly and always return the axios response (`AxiosResponse<T>`); callers read `.data`. Each feature owns its endpoints in a `<feature>-api.ts` file and its types in `models/`, one file per model. Each error class has its own file in `src/shared/api/errors/` (`ApiError`, `NetworkError`). To add an endpoint, add a typed function in the owning feature's API file. There is no global 401 handling: only the startup check clears the session on a 401.
 - At startup the stored token is checked with `GET /api/v1/mobile/users/me`. A 401 deletes it; any other failure (such as an unreachable server) keeps it and leaves the User signed out on the login screen. There is no retry screen.
 - The gated area shows the User's profile (from the current-user endpoint) and a log out action. Logging out deletes the stored token; it is client-only.
-- Login errors: invalid credentials (401), disabled account (403), too many attempts (429), unreachable server, and a generic fallback.
+- Any login failure shows one generic error message; the screen does not tell failure causes apart.
 
 ## Internationalization
 
@@ -65,14 +65,14 @@ Restart the dev server (`npm start`) after changing the file.
 - Translations are typed TypeScript objects in `src/features/internationalization/locales/`, one namespace per locale, with keys grouped by feature (`auth.login.title`). `en.ts` defines the key shape and `fr.ts` is typed against it, so a missing or extra key in `fr.ts` fails `tsc`. Keys passed to `t()` are not type-checked: a misspelled key shows up as the raw key at runtime. `i18n.ts` configures the global i18next instance with `i18n.use(initReactI18next).init()`, as the react-i18next documentation describes. It is synchronous (bundled resources, `initAsync: false`) and starts in English. The language store imports it, so the init runs at app load, before the root layout renders anything. The language store (`language-store.ts`) applies the language to it with `changeLanguage` when it restores the stored language and on every change, so the two never drift apart. There is no provider. Components read text with `useTranslation()`.
 - The User picks the language (`en` or `fr`). The choice is kept in a Zustand store (`language-store.ts`) and persisted with `@react-native-async-storage/async-storage` (`language-storage.ts`). Until the User has picked one, the app is in English; the device language is not used. Changing it applies immediately, without a restart.
 - `LanguagePicker` is a native `Picker` from `@expo/ui` (default menu appearance; English, Français, each language named in itself) on the login and profile screens. The splash screen stays visible until the stored language has been applied, so there is no flash of the wrong language.
-- Dates are formatted with the active language. The role is shown as the raw API value. Server-provided text is not translated: login errors are chosen client-side from the HTTP status, and no `Accept-Language` header is sent.
+- Dates are formatted with the active language. The role is shown as the raw API value. Server-provided text is not translated: the login error is a single generic client-side message, and no `Accept-Language` header is sent.
 - To add a language: add `locales/<code>.ts` typed against `en`, and register it in `i18n.ts` and `languages.ts`.
 - Adding AsyncStorage (native module) requires rebuilding a development build.
 
 ## Structure
 
 - `src/`: application source (file-based routing via Expo Router)
-  - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens, each with its own `_layout.tsx`
+  - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens (`profile`, with `index` redirecting `/` to it), each with its own `_layout.tsx`
   - `src/features/`: one folder per feature, each with its API file, `models/` (one file per model) and feature code
     - `auth/`: auth store, `screens/` (login), login API, `models/`
     - `internationalization/`: i18next setup, translations (`locales/`), supported languages, language store and storage, and `components/` with the `LanguagePicker` used on the login and profile screens

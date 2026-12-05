@@ -1,30 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { useAuthStore } from "@/features/auth/auth-store";
 import { LanguagePicker } from "@/features/internationalization/components/language-picker";
-import { ApiError } from "@/shared/api/errors/api-error";
-import { NetworkError } from "@/shared/api/errors/network-error";
-
-type LoginErrorKey = "invalidCredentials" | "accountDisabled" | "tooManyAttempts" | "network" | "generic";
-
-function loginErrorKey(error: unknown): LoginErrorKey {
-  if (error instanceof ApiError) {
-    switch (error.status) {
-      case 401:
-        return "invalidCredentials";
-      case 403:
-        return "accountDisabled";
-      case 429:
-        return "tooManyAttempts";
-    }
-  }
-  if (error instanceof NetworkError) {
-    return "network";
-  }
-  return "generic";
-}
 
 export function LoginScreen() {
   const { t } = useTranslation();
@@ -32,15 +11,15 @@ export function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [errorKey, setErrorKey] = useState<LoginErrorKey | null>(null);
+  const [failed, setFailed] = useState(false);
 
   async function submit() {
-    setSubmitting(true);
-    setErrorKey(null);
     try {
+      setSubmitting(true);
+      setFailed(false);
       await signIn(email.trim(), password);
-    } catch (e) {
-      setErrorKey(loginErrorKey(e));
+    } catch {
+      setFailed(true);
       setSubmitting(false);
     }
   }
@@ -49,9 +28,8 @@ export function LoginScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{t("auth.login.title")}</Text>
+      <Text>{t("auth.login.title")}</Text>
       <TextInput
-        style={styles.input}
         placeholder={t("auth.login.email")}
         autoCapitalize="none"
         autoComplete="email"
@@ -62,7 +40,6 @@ export function LoginScreen() {
         editable={!submitting}
       />
       <TextInput
-        style={styles.input}
         placeholder={t("auth.login.password")}
         secureTextEntry
         autoComplete="current-password"
@@ -70,19 +47,10 @@ export function LoginScreen() {
         value={password}
         onChangeText={setPassword}
         editable={!submitting}
-        onSubmitEditing={() => canSubmit && void submit()}
       />
-      {errorKey && <Text style={styles.error}>{t(`auth.login.errors.${errorKey}`)}</Text>}
-      <Pressable
-        style={[styles.button, !canSubmit && styles.buttonDisabled]}
-        disabled={!canSubmit}
-        onPress={() => void submit()}
-      >
-        {submitting ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.buttonText}>{t("auth.login.submit")}</Text>
-        )}
+      {failed && <Text>{t("auth.login.error")}</Text>}
+      <Pressable disabled={!canSubmit} onPress={submit}>
+        <Text>{t("auth.login.submit")}</Text>
       </Pressable>
       <LanguagePicker />
     </View>
@@ -90,21 +58,5 @@ export function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, justifyContent: "center", padding: 24, gap: 12 },
-  title: { fontSize: 24, fontWeight: "600", marginBottom: 8 },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    padding: 12,
-  },
-  error: { color: "#b00020" },
-  button: {
-    backgroundColor: "#208AEF",
-    borderRadius: 8,
-    padding: 14,
-    alignItems: "center",
-  },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { color: "#fff", fontWeight: "600" },
+  container: { flex: 1, alignItems: "center", justifyContent: "center" },
 });
