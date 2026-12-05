@@ -27,6 +27,7 @@ public class Routes {
 
   public static final String SEND_FORGOTTEN_PASSWORD_EMAIL = "/send-forgotten-password-email";
   public static final String SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT = PUBLIC_ENDPOINT + SEND_FORGOTTEN_PASSWORD_EMAIL;
+  public static final String MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT = PUBLIC_MOBILE_ENDPOINT + SEND_FORGOTTEN_PASSWORD_EMAIL;
 
   public static final String SEND_ACTIVATION_EMAIL = "/send-activation-email";
   public static final String SEND_ACTIVATION_EMAIL_ENDPOINT = PUBLIC_ENDPOINT + SEND_ACTIVATION_EMAIL;
