@@ -15,7 +15,6 @@ export function ProfileScreen() {
       <Text>{t("profile.email", { email: user?.email })}</Text>
       <Text>{t("profile.role", { role: user?.role })}</Text>
       <Button title={t("profile.logOut")} onPress={signOut} />
-      <LanguagePicker />
     </View>
   );
 }
