@@ -33,7 +33,7 @@ The backend URL comes from the `EXPO_PUBLIC_API_BASE_URL` environment variable. 
 
 Two committed files hold the values, and Expo picks one by mode (they contain no secrets: `EXPO_PUBLIC_*` values are inlined in the bundle and readable by anyone):
 
-- `application/.env.development`: used by `npm start` (the local backend).
+- `application/.env.development`: used by `npm start`. It currently points at a LAN IP (`http://192.168.1.42:8080`), which only works on that network; change it to reach your own machine.
 - `application/.env.production`: used by production-mode runs and builds (`expo start --no-dev`, `expo export`, EAS builds). Set it to the real backend URL, which must be HTTPS.
 
 To target another backend (for example your LAN IP on a physical device), edit `.env.development`; do not commit that change.
