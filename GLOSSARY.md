@@ -23,3 +23,7 @@ _Avoid_: Cookie, login
 **Access Token**:
 The short-lived credential issued to a Mobile Client at login to prove which User is calling and with which Role. When it expires, the User logs in again.
 _Avoid_: JWT, bearer, auth token
+
+**Password Reset**:
+The flow where a User who cannot log in asks for an email link and sets a new password on the Web Client. The Mobile Client only requests the email.
+_Avoid_: Forgot password flow
