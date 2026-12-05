@@ -3,6 +3,7 @@ package org.bkd.saas.security.rest;
 import static org.bkd.saas.security.rest.Routes.ENABLE_USER_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.LOGIN_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.MOBILE_LOGIN_ENDPOINT;
+import static org.bkd.saas.security.rest.Routes.MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.RESET_PASSWORD_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_ACTIVATION_EMAIL_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT;
@@ -108,6 +109,24 @@ public class SecurityClient {
                      .body(request)
                      .retrieve()
                      .toBodilessEntity();
+  }
+
+  public ResponseEntity<Void> sendForgottenPasswordEmailMobileOk(ForgotPasswordRequest request) {
+    return restClient.post()
+                     .uri(MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT)
+                     .contentType(MediaType.APPLICATION_JSON)
+                     .body(request)
+                     .retrieve()
+                     .toBodilessEntity();
+  }
+
+  public ResponseEntity<ErrorDto> sendForgottenPasswordEmailMobileKo(ForgotPasswordRequest request) {
+    return restClient.post()
+                     .uri(MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT)
+                     .contentType(MediaType.APPLICATION_JSON)
+                     .body(request)
+                     .retrieve()
+                     .toEntity(ErrorDto.class);
   }
 
   public ResponseEntity<ErrorDto> sendForgottenPasswordEmailKo(ForgotPasswordRequest request) {
