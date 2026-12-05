@@ -31,12 +31,12 @@ npm install
 
 The backend URL comes from the `EXPO_PUBLIC_API_BASE_URL` environment variable. There is no default: if it is missing, the app throws at startup.
 
-Copy the example and adjust it (`.env.local` is git-ignored):
+Two committed files hold the values, and Expo picks one by mode (they contain no secrets: `EXPO_PUBLIC_*` values are inlined in the bundle and readable by anyone):
 
-```bash
-cd application
-cp .env.local.example .env.local
-```
+- `application/.env.development`: used by `npm start` (the local backend).
+- `application/.env.production`: used by production-mode runs and builds (`expo start --no-dev`, `expo export`, EAS builds). Set it to the real backend URL, which must be HTTPS.
+
+To target another backend (for example your LAN IP on a physical device), edit `.env.development`; do not commit that change.
 
 `localhost` does not reach the backend from a simulator or a device:
 
@@ -46,7 +46,7 @@ cp .env.local.example .env.local
 | Android emulator     | `http://10.0.2.2:8080` (host alias)                |
 | Physical device      | `http://<LAN IP of your machine>:8080`             |
 
-Restart the dev server (`npm start`) after changing the file.
+Restart the dev server with `npx expo start -c` after changing an env file: the values are inlined and cached.
 
 ## Authentication
 
