@@ -9,7 +9,6 @@ import { login } from "./auth-api";
 
 type AuthState = {
   /** True until the startup check of the stored Access Token has finished. */
-  isLoading: boolean;
   isAuthenticated: boolean;
   user: User | null;
   /** Checks the stored Access Token at startup. */
@@ -29,14 +28,14 @@ export const useAuthStore = create<AuthState>()((set) => {
     const storedToken = await readAccessToken();
 
     if (!storedToken) {
-      const noSession: Partial<AuthState> = { isLoading: false, isAuthenticated: false };
+      const noSession: Partial<AuthState> = { isAuthenticated: false };
       set(noSession);
       return;
     }
 
     try {
       const response = await fetchCurrentUser();
-      const session: Partial<AuthState> = { user: response.data, isLoading: false, isAuthenticated: true };
+      const session: Partial<AuthState> = { user: response.data, isAuthenticated: true };
       set(session);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
@@ -44,7 +43,7 @@ export const useAuthStore = create<AuthState>()((set) => {
         return;
       }
       // Keep the stored token: the server may simply be unreachable.
-      const unverified: Partial<AuthState> = { isLoading: false, isAuthenticated: false };
+      const unverified: Partial<AuthState> = { isAuthenticated: false };
       set(unverified);
     }
   }
@@ -63,7 +62,6 @@ export const useAuthStore = create<AuthState>()((set) => {
   }
 
   const initialState: AuthState = {
-    isLoading: true,
     isAuthenticated: false,
     user: null,
     restore,

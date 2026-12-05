@@ -5,7 +5,6 @@ import { readLanguage, saveLanguage } from "./language-storage";
 import { FALLBACK_LANGUAGE, type Language } from "./languages";
 
 type LanguageState = {
-  isLoading: boolean;
   language: Language;
   restore: () => Promise<void>;
   setLanguage: (language: Language) => Promise<void>;
@@ -32,7 +31,7 @@ export const useLanguageStore = create<LanguageState>()((set) => {
   async function restore() {
     const language = await readStoredLanguage();
     await i18n.changeLanguage(language);
-    const restored: Partial<LanguageState> = { isLoading: false, language };
+    const restored: Partial<LanguageState> = { language };
     set(restored);
   }
 
@@ -44,7 +43,6 @@ export const useLanguageStore = create<LanguageState>()((set) => {
   }
 
   const initialState: LanguageState = {
-    isLoading: true,
     language: FALLBACK_LANGUAGE,
     restore,
     setLanguage,
