@@ -1,31 +1,34 @@
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { useAuthStore } from "@/features/auth/auth-store";
+import { useLanguageStore } from "@/features/internationalization/language-store";
 
-// The splash screen stays visible until the stored Access Token has been checked.
+// The splash screen stays visible until the stored Access Token
+// has been checked and the stored language has been applied.
 void SplashScreen.preventAutoHideAsync();
 
-function RootNavigator() {
-  const isLoading = useAuthStore((state) => state.isLoading);
+export default function RootLayout() {
+  const [isReady, setIsReady] = useState(false);
+
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const restore = useAuthStore((state) => state.restore);
+  const restoreAuth = useAuthStore((state) => state.restore);
+
+  const restoreLanguage = useLanguageStore((state) => state.restore);
 
   useEffect(() => {
-    void restore();
-  }, [restore]);
-
-  useEffect(() => {
-    if (!isLoading) {
-      void SplashScreen.hideAsync();
+    async function start() {
+      await Promise.all([restoreAuth(), restoreLanguage()]);
+      setIsReady(true);
+      await SplashScreen.hideAsync();
     }
-  }, [isLoading]);
 
-  if (isLoading) {
-    // Nothing to show yet: the splash screen is still covering the app.
-    return null;
-  }
+    void start();
+  }, [restoreAuth, restoreLanguage]);
+
+  // Nothing to show yet: the splash screen is still covering the app.
+  if (!isReady) return null;
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
@@ -37,8 +40,4 @@ function RootNavigator() {
       </Stack.Protected>
     </Stack>
   );
-}
-
-export default function RootLayout() {
-  return <RootNavigator />;
 }
