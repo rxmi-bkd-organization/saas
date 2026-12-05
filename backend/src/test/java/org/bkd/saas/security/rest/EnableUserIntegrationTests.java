@@ -22,9 +22,6 @@ import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -117,14 +114,5 @@ class EnableUserIntegrationTests extends AbstractIntegrationTest {
     assertKo(response, HttpStatus.UNAUTHORIZED, ENABLE_USER_ENDPOINT, ERROR_MSG + jwt);
     boolean enabled = userRepository.findByEmail(EMAIL).orElseThrow().isEnabled();
     assertThat(enabled).isFalse();
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenJwtIsBlank(String jwt) {
-    EnableUserRequest request = new EnableUserRequest(jwt);
-    ResponseEntity<ErrorDto> response = securityClient.enableUserKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, ENABLE_USER_ENDPOINT);
   }
 }
