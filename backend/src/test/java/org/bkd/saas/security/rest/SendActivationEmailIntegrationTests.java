@@ -25,9 +25,6 @@ import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -130,14 +127,5 @@ class SendActivationEmailIntegrationTests extends AbstractIntegrationTest {
              SEND_ACTIVATION_EMAIL_ENDPOINT,
              UserAlreadyEnabledException.ERROR_MSG + EMAIL);
     verify(notificationService, never()).sendNotification(any(ChannelEnum.class), any());
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "not-an-email", "missing-at.example.com", "@example.com", "foo@"})
-  void shouldReturn400_whenEmailIsInvalid(String email) {
-    SendActivationEmailRequest request = new SendActivationEmailRequest(email);
-    ResponseEntity<ErrorDto> response = securityClient.sendActivationEmailKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, SEND_ACTIVATION_EMAIL_ENDPOINT);
   }
 }

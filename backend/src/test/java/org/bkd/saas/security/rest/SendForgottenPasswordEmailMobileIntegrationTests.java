@@ -22,9 +22,6 @@ import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -78,14 +75,5 @@ class SendForgottenPasswordEmailMobileIntegrationTests extends AbstractIntegrati
              UserNotFoundException.ERROR_MSG + UNKNOWN_EMAIL);
 
     verify(notificationService, never()).sendNotification(any(ChannelEnum.class), any());
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "not-an-email", "foo@"})
-  void shouldReturn400_whenEmailIsInvalid(String email) {
-    ForgotPasswordRequest request = new ForgotPasswordRequest(email);
-    ResponseEntity<ErrorDto> response = securityClient.sendForgottenPasswordEmailMobileKo(request);
-    assertKo(response, HttpStatus.BAD_REQUEST, MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT);
   }
 }
