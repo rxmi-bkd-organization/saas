@@ -7,6 +7,8 @@ on:
         value: ${{ jobs.changes.outputs.backend }}
       frontend:
         value: ${{ jobs.changes.outputs.frontend }}
+      application:
+        value: ${{ jobs.changes.outputs.application }}
 
 permissions:
   contents: read
@@ -17,6 +19,7 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
+      application: ${{ steps.filter.outputs.application }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,4 +32,7 @@ jobs:
               - '.github/workflows/**'
             frontend:
               - 'frontend/**'
+              - '.github/workflows/**'
+            application:
+              - 'application/**'
               - '.github/workflows/**'
