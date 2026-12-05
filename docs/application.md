@@ -72,7 +72,7 @@ Restart the dev server (`npm start`) after changing the file.
 ## Structure
 
 - `src/`: application source (file-based routing via Expo Router)
-  - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens, each with its own `_layout.tsx`
+  - `src/app/`: routes only, as thin files that render a screen from `src/features/`. Route groups: `(auth)` for signed-out screens, `(app)` for signed-in screens (`profile`, with `index` redirecting `/` to it), each with its own `_layout.tsx`
   - `src/features/`: one folder per feature, each with its API file, `models/` (one file per model) and feature code
     - `auth/`: auth store, `screens/` (login), login API, `models/`
     - `internationalization/`: i18next setup, translations (`locales/`), supported languages, language store and storage, and `components/` with the `LanguagePicker` used on the login and profile screens
