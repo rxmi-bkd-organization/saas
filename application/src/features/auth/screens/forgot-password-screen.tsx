@@ -3,8 +3,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-import { LanguagePicker } from "@/features/internationalization/components/language-picker";
-
 import { sendForgottenPasswordEmail } from "../auth-api";
 
 export function ForgotPasswordScreen() {
@@ -52,7 +50,6 @@ export function ForgotPasswordScreen() {
         <Text>{t("auth.forgotPassword.success", { email: sentTo })}</Text>
       )}
       <Link href="/login">{t("auth.forgotPassword.backToLogin")}</Link>
-      <LanguagePicker />
     </View>
   );
 }

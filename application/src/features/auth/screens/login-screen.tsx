@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { useAuthStore } from "@/features/auth/auth-store";
-import { LanguagePicker } from "@/features/internationalization/components/language-picker";
 
 export function LoginScreen() {
   const { t } = useTranslation();
@@ -54,7 +53,6 @@ export function LoginScreen() {
         <Text>{t("auth.login.submit")}</Text>
       </Pressable>
       <Link href="/forgot-password">{t("auth.login.forgotPassword")}</Link>
-      <LanguagePicker />
     </View>
   );
 }
