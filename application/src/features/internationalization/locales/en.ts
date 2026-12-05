@@ -6,6 +6,15 @@ export const en = {
       password: "Password",
       submit: "Log in",
       error: "Login failed. Please try again.",
+      forgotPassword: "Forgot password?",
+    },
+    forgotPassword: {
+      title: "Forgot password",
+      email: "Email",
+      submit: "Send reset link",
+      backToLogin: "Back to log in",
+      success: "We sent a link to {{email}}. Open it in your browser to choose a new password.",
+      error: "Something went wrong. Please try again.",
     },
   },
   profile: {
