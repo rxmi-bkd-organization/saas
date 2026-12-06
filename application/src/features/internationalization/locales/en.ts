@@ -22,6 +22,6 @@ export const en = {
     email: "Email: {{email}}",
     role: "Role: {{role}}",
     memberSince: "Member since: {{date}}",
-    logOut: "Log out",
+    logout: "Log out",
   },
 };
