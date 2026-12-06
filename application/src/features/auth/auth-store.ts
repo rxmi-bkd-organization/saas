@@ -5,7 +5,7 @@ import { fetchCurrentUser } from "@/features/users/users-api";
 import { ApiError } from "@/shared/api/errors/api-error";
 import { deleteAccessToken, readAccessToken, saveAccessToken } from "@/shared/storage/token-storage";
 
-import { login } from "./auth-api";
+import { login as login_ } from "./auth-api";
 
 type AuthState = {
   /** True until the startup check of the stored Access Token has finished. */
@@ -13,14 +13,23 @@ type AuthState = {
   user: User | null;
   /** Checks the stored Access Token at startup. */
   restore: () => Promise<void>;
-  signIn: (email: string, password: string) => Promise<void>;
-  signOut: () => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 };
 
 export const useAuthStore = create<AuthState>()((set) => {
-  async function signOut() {
-    const signedOut: Partial<AuthState> = { user: null, isAuthenticated: false };
-    set(signedOut);
+  function setSession(user: User) {
+    const session: Partial<AuthState> = { user, isAuthenticated: true };
+    set(session);
+  }
+
+  function clearSession() {
+    const noSession: Partial<AuthState> = { user: null, isAuthenticated: false };
+    set(noSession);
+  }
+
+  async function logout() {
+    clearSession();
     await deleteAccessToken();
   }
 
@@ -28,33 +37,29 @@ export const useAuthStore = create<AuthState>()((set) => {
     const storedToken = await readAccessToken();
 
     if (!storedToken) {
-      const noSession: Partial<AuthState> = { isAuthenticated: false };
-      set(noSession);
+      clearSession();
       return;
     }
 
     try {
       const response = await fetchCurrentUser();
-      const session: Partial<AuthState> = { user: response.data, isAuthenticated: true };
-      set(session);
+      setSession(response.data);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
-        await signOut();
+        await logout();
         return;
       }
       // Keep the stored token: the server may simply be unreachable.
-      const unverified: Partial<AuthState> = { isAuthenticated: false };
-      set(unverified);
+      clearSession();
     }
   }
 
-  async function signIn(email: string, password: string) {
-    const loginResponse = await login(email, password);
+  async function login(email: string, password: string) {
+    const loginResponse = await login_(email, password);
     await saveAccessToken(loginResponse.data.accessToken);
     try {
       const userResponse = await fetchCurrentUser();
-      const session: Partial<AuthState> = { user: userResponse.data, isAuthenticated: true };
-      set(session);
+      setSession(userResponse.data);
     } catch (error) {
       await deleteAccessToken();
       throw error;
@@ -65,8 +70,8 @@ export const useAuthStore = create<AuthState>()((set) => {
     isAuthenticated: false,
     user: null,
     restore,
-    signIn,
-    signOut,
+    login,
+    logout,
   };
 
   return initialState;
