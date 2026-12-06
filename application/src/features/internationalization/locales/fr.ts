@@ -25,6 +25,6 @@ export const fr: typeof en = {
     email: "E-mail : {{email}}",
     role: "Rôle : {{role}}",
     memberSince: "Membre depuis : {{date}}",
-    logOut: "Se déconnecter",
+    logout: "Se déconnecter",
   },
 };

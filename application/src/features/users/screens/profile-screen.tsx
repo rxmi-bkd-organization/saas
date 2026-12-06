@@ -7,14 +7,14 @@ import { LanguagePicker } from "@/features/internationalization/components/langu
 export function ProfileScreen() {
   const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
-  const signOut = useAuthStore((state) => state.signOut);
+  const logout = useAuthStore((state) => state.logout);
 
   return (
     <View style={styles.container}>
       <Text>{t("profile.title")}</Text>
       <Text>{t("profile.email", { email: user?.email })}</Text>
       <Text>{t("profile.role", { role: user?.role })}</Text>
-      <Button title={t("profile.logOut")} onPress={signOut} />
+      <Button title={t("profile.logout")} onPress={logout} />
     </View>
   );
 }

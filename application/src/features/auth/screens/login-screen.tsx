@@ -7,7 +7,7 @@ import { useAuthStore } from "@/features/auth/auth-store";
 
 export function LoginScreen() {
   const { t } = useTranslation();
-  const signIn = useAuthStore((state) => state.signIn);
+  const login = useAuthStore((state) => state.login);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -17,7 +17,7 @@ export function LoginScreen() {
     try {
       setSubmitting(true);
       setFailed(false);
-      await signIn(email.trim(), password);
+      await login(email.trim(), password);
     } catch {
       setFailed(true);
       setSubmitting(false);
