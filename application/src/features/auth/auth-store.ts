@@ -18,9 +18,18 @@ type AuthState = {
 };
 
 export const useAuthStore = create<AuthState>()((set) => {
+  function setSession(user: User) {
+    const session: Partial<AuthState> = { user, isAuthenticated: true };
+    set(session);
+  }
+
+  function clearSession() {
+    const noSession: Partial<AuthState> = { user: null, isAuthenticated: false };
+    set(noSession);
+  }
+
   async function logout() {
-    const loggedOut: Partial<AuthState> = { user: null, isAuthenticated: false };
-    set(loggedOut);
+    clearSession();
     await deleteAccessToken();
   }
 
@@ -28,23 +37,20 @@ export const useAuthStore = create<AuthState>()((set) => {
     const storedToken = await readAccessToken();
 
     if (!storedToken) {
-      const noSession: Partial<AuthState> = { isAuthenticated: false };
-      set(noSession);
+      clearSession();
       return;
     }
 
     try {
       const response = await fetchCurrentUser();
-      const session: Partial<AuthState> = { user: response.data, isAuthenticated: true };
-      set(session);
+      setSession(response.data);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         await logout();
         return;
       }
       // Keep the stored token: the server may simply be unreachable.
-      const unverified: Partial<AuthState> = { isAuthenticated: false };
-      set(unverified);
+      clearSession();
     }
   }
 
@@ -53,8 +59,7 @@ export const useAuthStore = create<AuthState>()((set) => {
     await saveAccessToken(loginResponse.data.accessToken);
     try {
       const userResponse = await fetchCurrentUser();
-      const session: Partial<AuthState> = { user: userResponse.data, isAuthenticated: true };
-      set(session);
+      setSession(userResponse.data);
     } catch (error) {
       await deleteAccessToken();
       throw error;
