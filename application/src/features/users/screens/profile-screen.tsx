@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { useAuthStore } from "@/features/auth/auth-store";
-import { LanguagePicker } from "@/features/internationalization/components/language-picker";
 
 export function ProfileScreen() {
   const { t } = useTranslation();
@@ -13,8 +12,9 @@ export function ProfileScreen() {
     <View style={styles.container}>
       <Text>{t("profile.title")}</Text>
       <Text>{t("profile.email", { email: user?.email })}</Text>
-      <Text>{t("profile.role", { role: user?.role })}</Text>
-      <Button title={t("profile.logout")} onPress={logout} />
+      <Pressable onPress={logout}>
+        <Text>{t("profile.logout")}</Text>
+      </Pressable>
     </View>
   );
 }
