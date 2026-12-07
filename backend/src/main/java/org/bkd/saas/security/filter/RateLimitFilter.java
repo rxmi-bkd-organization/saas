@@ -3,6 +3,7 @@ package org.bkd.saas.security.filter;
 import static org.bkd.saas.security.rest.Routes.ENABLE_USER_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.LOGIN_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.MOBILE_LOGIN_ENDPOINT;
+import static org.bkd.saas.security.rest.Routes.MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.RESET_PASSWORD_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_ACTIVATION_EMAIL_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT;
@@ -32,6 +33,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
                                                                                 MOBILE_LOGIN_ENDPOINT,
                                                                                 RateLimitPolicyEnum.LOGIN_BY_IP,
                                                                                 SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT,
+                                                                                RateLimitPolicyEnum.SEND_EMAIL_BY_IP,
+                                                                                MOBILE_SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT,
                                                                                 RateLimitPolicyEnum.SEND_EMAIL_BY_IP,
                                                                                 SEND_ACTIVATION_EMAIL_ENDPOINT,
                                                                                 RateLimitPolicyEnum.SEND_EMAIL_BY_IP,

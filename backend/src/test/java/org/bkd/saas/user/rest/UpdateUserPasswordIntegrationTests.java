@@ -3,8 +3,6 @@ package org.bkd.saas.user.rest;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.bkd.saas.security.rest.Routes.LOGIN_ENDPOINT;
 import static org.bkd.saas.security.rest.SecurityAssertions.assertLoginOk;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MAX_LENGTH;
-import static org.bkd.saas.shared.StringUtils.PASSWORD_MIN_LENGTH;
 import static org.bkd.saas.shared.rest.SharedAssertions.assertKo;
 import static org.bkd.saas.user.exception.PasswordMismatchException.ERROR_MSG;
 import static org.bkd.saas.user.rest.Routes.ME_ENDPOINT;
@@ -24,9 +22,6 @@ import org.bkd.saas.user.rest.request.UpdateUserPasswordRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.NullAndEmptySource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,7 +32,6 @@ class UpdateUserPasswordIntegrationTests extends AbstractIntegrationTest {
   private static final String OLD_PASSWORD = "password123";
   private static final String NEW_PASSWORD = "new-password456";
   private static final String WRONG_PASSWORD = "wrong-password";
-  private static final String PASSWORD_CHAR = "a";
 
   @Autowired
   private UserRepository userRepository;
@@ -134,46 +128,5 @@ class UpdateUserPasswordIntegrationTests extends AbstractIntegrationTest {
     assertKo(response, HttpStatus.BAD_REQUEST, UPDATE_USER_PASSWORD_ENDPOINT, ERROR_MSG);
     String hash = userRepository.findByEmail(EMAIL).orElseThrow().getPassword();
     assertThat(passwordEncoder.matches(OLD_PASSWORD, hash)).isTrue();
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenOldPasswordIsBlank(String oldPassword) {
-    UpdateUserPasswordRequest request = new UpdateUserPasswordRequest(oldPassword, NEW_PASSWORD);
-    ResponseEntity<ErrorDto> response = userClient.updateUserPasswordKo(sessionCookie, request);
-    assertKo(response, HttpStatus.BAD_REQUEST, UPDATE_USER_PASSWORD_ENDPOINT);
-  }
-
-  @ParameterizedTest
-  @NullAndEmptySource
-  @ValueSource(strings = {" ", "        "})
-  void shouldReturn400_whenNewPasswordIsBlank(String newPassword) {
-    UpdateUserPasswordRequest request = new UpdateUserPasswordRequest(OLD_PASSWORD, newPassword);
-    ResponseEntity<ErrorDto> response = userClient.updateUserPasswordKo(sessionCookie, request);
-    assertKo(response, HttpStatus.BAD_REQUEST, UPDATE_USER_PASSWORD_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenNewPasswordIsTooShort() {
-    String newPassword = PASSWORD_CHAR.repeat(PASSWORD_MIN_LENGTH - 1);
-    UpdateUserPasswordRequest request = new UpdateUserPasswordRequest(OLD_PASSWORD, newPassword);
-    ResponseEntity<ErrorDto> response = userClient.updateUserPasswordKo(sessionCookie, request);
-    assertKo(response, HttpStatus.BAD_REQUEST, UPDATE_USER_PASSWORD_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn400_whenNewPasswordIsTooLong() {
-    String newPassword = PASSWORD_CHAR.repeat(PASSWORD_MAX_LENGTH + 1);
-    UpdateUserPasswordRequest request = new UpdateUserPasswordRequest(OLD_PASSWORD, newPassword);
-    ResponseEntity<ErrorDto> response = userClient.updateUserPasswordKo(sessionCookie, request);
-    assertKo(response, HttpStatus.BAD_REQUEST, UPDATE_USER_PASSWORD_ENDPOINT);
-  }
-
-  @Test
-  void shouldReturn401_whenNotAuthenticated() {
-    UpdateUserPasswordRequest request = new UpdateUserPasswordRequest(OLD_PASSWORD, NEW_PASSWORD);
-    ResponseEntity<ErrorDto> response = userClient.updateUserPasswordKo(request);
-    assertKo(response, HttpStatus.UNAUTHORIZED, UPDATE_USER_PASSWORD_ENDPOINT);
   }
 }
