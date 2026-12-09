@@ -1,7 +1,9 @@
 import { Component, input } from '@angular/core';
+import { Tasbih } from '../tasbih/tasbih';
 
 /** Logo mark: gold tasbih (prayer beads) in a soft ring. Size it with a `size-*` class. */
 @Component({
+  imports: [Tasbih],
   selector: 'app-logo',
   host: {
     class: 'flex items-center justify-center rounded-full ring-1',
