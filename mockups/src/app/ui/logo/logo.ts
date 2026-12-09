@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-/** Logo mark: gold sun in a soft ring. Size it with a `size-*` class. */
+/** Logo mark: gold tasbih (prayer beads) in a soft ring. Size it with a `size-*` class. */
 @Component({
   selector: 'app-logo',
   host: {
