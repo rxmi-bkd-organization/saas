@@ -1,0 +1,13 @@
+<app-onboarding-page
+  title="What would you like to explore first?"
+  subtitle="Pick one. You can explore the rest later."
+>
+  <!-- Topics picked on Interests: one row each; none picked -->
+  <ul class="flex flex-col gap-3">
+    @for (topic of topics; track topic) {
+      <li>
+        <app-choice-row>{{ topic }}</app-choice-row>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>

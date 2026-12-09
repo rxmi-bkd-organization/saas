@@ -1,0 +1,48 @@
+<app-onboarding-page
+  title="When should I remind you?"
+  subtitle="A daily notification, so you never miss a day."
+>
+  <!-- Moments: one row each, with an icon and the time; none picked -->
+  <ul class="flex flex-col gap-3">
+    @for (moment of moments; track moment.time) {
+      <li>
+        <app-choice-row>
+          <svg
+            leading
+            class="size-7 shrink-0 text-gold-500"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            @switch (moment.icon) {
+              @case ('sunrise') {
+                <!-- Sun rising over the horizon -->
+                <path
+                  d="M7 17a5 5 0 0 1 10 0M3 17h18M12 5v3M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8M7 20.5h10"
+                />
+              }
+              @case ('sun') {
+                <!-- Sun -->
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"
+                />
+              }
+              @case ('moon') {
+                <!-- Crescent moon -->
+                <path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10Z" />
+              }
+            }
+          </svg>
+          <span>{{ moment.name }}</span>
+          <span class="text-[14px] font-normal text-ink-muted tabular-nums">{{ moment.time }}</span>
+        </app-choice-row>
+      </li>
+    }
+  </ul>
+
+  <a class="mt-6 self-center text-[15px] font-semibold text-gold-300" href="#">Don't remind me</a>
+</app-onboarding-page>

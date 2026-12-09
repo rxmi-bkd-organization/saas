@@ -1,0 +1,37 @@
+<!-- Background: faint rosettes in two corners -->
+<app-ornament class="absolute -top-20 -right-24 size-64 text-gold-300 opacity-15" />
+<app-ornament class="absolute -bottom-24 -left-28 size-72 text-gold-300 opacity-15" />
+
+<div class="relative flex flex-1 flex-col px-6 pt-[70px]">
+  <!-- Back to the previous screen -->
+  <button
+    type="button"
+    class="flex size-11 shrink-0 items-center justify-center rounded-full bg-cream-50/10 text-cream-50 ring-1 ring-cream-50/20"
+  >
+    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <h1 class="mt-6 font-serif text-[32px] leading-tight text-cream-50">{{ title() }}</h1>
+  @if (subtitle()) {
+    <p class="mt-2 text-[17px] text-cream-50/75">{{ subtitle() }}</p>
+  }
+
+  <div class="mt-7 flex flex-col">
+    <ng-content />
+  </div>
+
+  @if (action()) {
+    <!-- Action: pinned to the bottom, clear of the home indicator, styled like a gold medallion -->
+    <a
+      class="mt-auto mb-[46px] flex h-[52px] w-full shrink-0 items-center justify-center rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-[17px] font-bold text-forest-800 outline-2 outline-offset-[3px] outline-gold-200/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600),0_10px_24px_rgb(0_0_0/0.35)] active:translate-y-0.5"
+      href="#"
+    >
+      {{ action() }}
+    </a>
+  } @else {
+    <!-- No action: keep the content clear of the home indicator -->
+    <div class="mb-[46px]"></div>
+  }
+</div>

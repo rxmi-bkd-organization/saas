@@ -1,0 +1,10 @@
+<app-onboarding-page title="What's your age range?" subtitle="Pick one.">
+  <!-- Age ranges: one row each; none picked -->
+  <ul class="flex flex-col gap-3">
+    @for (range of ageRanges; track range) {
+      <li>
+        <app-choice-row class="text-[19px] font-semibold tabular-nums">{{ range }}</app-choice-row>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>

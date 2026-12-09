@@ -1,0 +1,38 @@
+<app-onboarding-page
+  [title]="dailyMinutes + ' minutes a day adds up'"
+  subtitle="Small steps, every day: here's where they take you."
+>
+  <!-- Hourglass on a gold medallion -->
+  <span
+    class="mt-2 size-24 self-center flex items-center justify-center rounded-full bg-gradient-to-b from-gold-200 via-gold-300 to-gold-500 text-forest-800 outline-2 outline-offset-[3px] outline-gold-200/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600)]"
+  >
+    <svg
+      class="size-12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M6.5 3h11M6.5 21h11M7.5 3v3.5a4.5 4.5 0 0 0 9 0V3M7.5 21v-3.5a4.5 4.5 0 0 1 9 0V21"
+      />
+    </svg>
+  </span>
+
+  <!-- Totals: one row per period in one cream card -->
+  <ul
+    class="mt-8 divide-y divide-cream-200 rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5"
+  >
+    @for (total of totals; track total.period) {
+      <li class="flex items-center py-4">
+        <span class="flex-1 text-[16px] text-ink-muted">{{ total.period }}</span>
+        <span class="flex flex-col items-end">
+          <span class="font-serif text-[22px] leading-tight text-forest-700">{{ total.time }}</span>
+          <span class="text-[14px] text-gold-600">{{ total.steps }}</span>
+        </span>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>

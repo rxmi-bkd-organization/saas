@@ -1,0 +1,22 @@
+<!-- Switch between the galleries, fixed at the top left while the page scrolls -->
+<div class="min-h-dvh bg-cream-300 pt-28">
+  <nav class="fixed top-4 left-4 z-10 flex gap-1 rounded-full bg-cream-100 p-1 shadow-md">
+    @for (gallery of galleries; track gallery.path) {
+      <a
+        [routerLink]="gallery.path"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        class="rounded-full px-5 py-2 font-serif text-lg text-forest-700 transition-colors not-aria-[current=page]:hover:bg-cream-200 aria-[current=page]:bg-forest-700 aria-[current=page]:text-cream-50"
+      >
+        {{ gallery.label }}
+      </a>
+    }
+  </nav>
+
+  <!-- App icons, fixed at the top right while the page scrolls -->
+  <app-app-icons
+    class="fixed top-4 right-4 z-10 flex gap-4 rounded-2xl bg-cream-100 px-4 pt-3 pb-2 shadow-md"
+  />
+
+  <router-outlet />
+</div>

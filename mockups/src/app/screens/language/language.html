@@ -1,0 +1,51 @@
+<app-ornament class="absolute -top-20 -right-24 size-64 opacity-30" />
+
+<div class="relative flex flex-col px-6 pt-[70px] pb-[50px]">
+  <!-- Back to Profile -->
+  <button
+    type="button"
+    class="flex size-11 items-center justify-center rounded-full bg-cream-50 text-forest-700 shadow-sm ring-1 ring-cream-200"
+  >
+    <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <h1 class="mt-6 font-serif text-[34px] leading-tight text-forest-700">Language</h1>
+  <p class="mt-2 text-[17px] text-ink-muted">Choose the language of the app.</p>
+
+  <!-- Languages: one row each in one card, the picked one marked with a check -->
+  <ul
+    class="mt-7 divide-y divide-cream-200 overflow-hidden rounded-3xl bg-cream-50 shadow-lg shadow-forest-800/5 ring-1 ring-cream-200"
+  >
+    @for (lang of languages; track lang.code) {
+      <li>
+        <button
+          type="button"
+          class="flex h-[60px] w-full items-center gap-3 px-5 text-left active:bg-cream-100"
+        >
+          <span class="flex flex-1 flex-col">
+            <span class="text-[17px] text-ink">{{ lang.name }}</span>
+            @if (lang.name !== lang.englishName) {
+              <span class="text-[13px] text-ink-muted">{{ lang.englishName }}</span>
+            }
+          </span>
+          @if (lang.code === picked) {
+            <!-- Check: the picked language -->
+            <svg
+              class="size-5 shrink-0 text-forest-600"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+</div>

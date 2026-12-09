@@ -1,0 +1,39 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+/* Palette: warm cream backgrounds, deep green for primary actions, soft gold accents */
+@theme {
+  --color-cream-50: #fdfaf4;
+  --color-cream-100: #f8f1e5;
+  --color-cream-200: #efe4d1;
+  --color-cream-300: #e3d4ba;
+  --color-forest-500: #4f7a63;
+  --color-forest-600: #3d6550;
+  --color-forest-700: #2f5241;
+  --color-forest-800: #234033;
+  --color-forest-900: #1a3026;
+  --color-gold-200: #f2e4c2;
+  --color-gold-300: #e6cf9c;
+  --color-gold-400: #d6b574;
+  --color-gold-500: #c19a52;
+  --color-gold-600: #a07d3a;
+  --color-ink: #2d3a31;
+  --color-ink-muted: #8a7f6c;
+
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  /* Halo: a ring that swells and fades, around the current step */
+  --animate-halo: halo 2.4s ease-out infinite;
+
+  @keyframes halo {
+    from {
+      scale: 1;
+      opacity: 0.7;
+    }
+    to {
+      scale: 1.35;
+      opacity: 0;
+    }
+  }
+}
