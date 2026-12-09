@@ -1,0 +1,44 @@
+<app-onboarding-page
+  title="You're in good company"
+  subtitle="Over 120,000 learners explore the history of Islam with us."
+>
+  <!-- Rating: five gold stars and the average rating -->
+  <div
+    class="flex items-center gap-4 rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5 py-4"
+  >
+    <span class="font-serif text-[40px] leading-none text-forest-700">4.8</span>
+    <span class="flex flex-col">
+      <span class="flex gap-0.5 text-gold-400">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8L12 3Z"
+            />
+          </svg>
+        }
+      </span>
+      <span class="mt-1 text-[14px] text-ink-muted">Average rating, from 12,000 reviews</span>
+    </span>
+  </div>
+
+  <!-- Reviews: one cream card each, with the quote and its author -->
+  <ul class="mt-5 flex flex-col gap-4">
+    @for (review of reviews; track review.author) {
+      <li
+        class="rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5 py-4"
+      >
+        <span class="flex gap-0.5 text-gold-400">
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8L12 3Z"
+              />
+            </svg>
+          }
+        </span>
+        <p class="mt-2 font-serif text-[17px] leading-snug text-forest-800">“{{ review.quote }}”</p>
+        <p class="mt-2 text-[14px] font-semibold text-ink-muted">{{ review.author }}</p>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>

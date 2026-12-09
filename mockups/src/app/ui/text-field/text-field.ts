@@ -13,4 +13,6 @@ export class TextField {
   readonly type = input<'text' | 'email' | 'password'>('text');
   readonly placeholder = input('');
   readonly value = input('');
+  /** Background the field sits on: `light` (cream) or `dark` (deep green), which draws the label in cream. */
+  readonly surface = input<'light' | 'dark'>('light');
 }

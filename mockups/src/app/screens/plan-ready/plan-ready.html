@@ -1,0 +1,35 @@
+<app-onboarding-page
+  [title]="'Your plan is ready, ' + firstName + '!'"
+  subtitle="Built from your answers, made for you."
+>
+  <!-- Check on a gold medallion -->
+  <span
+    class="mt-2 size-24 self-center flex items-center justify-center rounded-full bg-gradient-to-b from-gold-200 via-gold-300 to-gold-500 text-forest-800 outline-2 outline-offset-[3px] outline-gold-200/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600)]"
+  >
+    <svg
+      class="size-12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  </span>
+
+  <!-- Plan: one line per answer in one cream card -->
+  <ul
+    class="mt-8 divide-y divide-cream-200 rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5"
+  >
+    @for (line of plan; track line.label) {
+      <li class="flex items-center gap-4 py-4">
+        <span class="text-[15px] text-ink-muted">{{ line.label }}</span>
+        <span class="flex-1 text-right text-[16px] font-semibold text-forest-800">{{
+          line.value
+        }}</span>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>

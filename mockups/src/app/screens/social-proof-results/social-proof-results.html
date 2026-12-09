@@ -1,0 +1,45 @@
+<app-onboarding-page title="Learners like you keep going">
+  <!-- Result: the share of learners with a daily goal still learning a month later, against those without -->
+  <section
+    class="rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5 py-5"
+  >
+    <p class="font-serif text-[48px] leading-none text-gold-500">{{ withGoal }}%</p>
+    <p class="mt-2 text-[16px] leading-snug text-ink">
+      of learners with a daily goal are still learning a month later.
+    </p>
+
+    <!-- Bars: with a daily goal in gold, without one in muted cream -->
+    <div class="mt-5 flex flex-col gap-3 text-[14px]">
+      <div>
+        <div class="flex justify-between text-forest-800">
+          <span class="font-semibold">With a daily goal</span
+          ><span class="tabular-nums">{{ withGoal }}%</span>
+        </div>
+        <div class="mt-1 h-3 rounded-full bg-cream-200">
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-gold-300 to-gold-500"
+            [style.width.%]="withGoal"
+          ></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between text-ink-muted">
+          <span>Without one</span><span class="tabular-nums">{{ withoutGoal }}%</span>
+        </div>
+        <div class="mt-1 h-3 rounded-full bg-cream-200">
+          <div class="h-full rounded-full bg-ink-muted/40" [style.width.%]="withoutGoal"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Review: a learner's quote -->
+  <figure
+    class="mt-5 rounded-3xl bg-cream-50 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)] px-5 py-4"
+  >
+    <blockquote class="font-serif text-[17px] leading-snug text-forest-800">
+      “Setting a goal changed everything. I haven't missed a day in three months.”
+    </blockquote>
+    <figcaption class="mt-2 text-[14px] font-semibold text-ink-muted">Ibrahim, 31</figcaption>
+  </figure>
+</app-onboarding-page>

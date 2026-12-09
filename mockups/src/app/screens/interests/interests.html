@@ -1,0 +1,13 @@
+<app-onboarding-page
+  title="What interests you in the history of Islam?"
+  subtitle="Pick as many as you like."
+>
+  <!-- Topics: one row each; none picked -->
+  <ul class="flex flex-col gap-3">
+    @for (topic of topics; track topic) {
+      <li>
+        <app-choice-row>{{ topic }}</app-choice-row>
+      </li>
+    }
+  </ul>
+</app-onboarding-page>
