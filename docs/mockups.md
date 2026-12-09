@@ -10,7 +10,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`.
+Open `http://localhost:4200`: it redirects to `/onboarding`.
 
 ## Format
 
@@ -46,7 +46,12 @@ The status bar and the home indicator are black by default. Over a dark screen t
 
 ## Screens
 
-`src/app/app.html` shows every screen in its own iPhone frame with a caption, three per row, in order from left to right. The page scrolls sideways when the window is narrower than three frames. Screens are components in `src/app/screens/`:
+The screens are split into two galleries, each its own lazy-loaded route in `src/app/app.routes.ts`:
+
+- `/onboarding` (`src/app/galleries/onboarding/`): onboarding screens; it has none yet and says so
+- `/application` (`src/app/galleries/application/`): every app screen listed below
+
+`src/app/app.html` has a switch fixed at the top left of the window, with an "Onboarding" and an "Application" tab, to switch between them; the selected tab is filled in deep green. It floats over the page, with no header bar behind it. Any other path redirects to `/onboarding`. A gallery shows each of its screens in its own iPhone frame with a caption, three per row, in order from left to right. The page scrolls sideways when the window is narrower than three frames. Add a new screen to the gallery it belongs to. Screens are components in `src/app/screens/`:
 
 - `splash`: logo on deep green, shown while the app starts
 - `sign-in`: email and password, a "Forgot password?" link and a link to Sign up
