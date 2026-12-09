@@ -1,0 +1,227 @@
+<app-ornament class="absolute -top-20 -right-24 size-64 opacity-30" />
+
+<!-- Scrolling content, between the safe area at the top and the tab bar; it starts under the status bar
+     and fades out over its top 24px, so nothing scrolls into the safe area -->
+<div
+  class="relative mt-[62px] min-h-0 flex-1 overflow-x-hidden overflow-y-auto [scrollbar-width:none] [mask-image:linear-gradient(to_bottom,transparent,black_24px)]"
+>
+  <!-- Header: the User's avatar, name and email -->
+  <header class="relative px-6 pt-4">
+    <div class="flex items-center gap-4">
+      <!-- Avatar: initials on deep green, in a gold ring -->
+      <span
+        class="flex size-[68px] shrink-0 items-center justify-center rounded-full bg-forest-600 font-serif text-[26px] text-cream-50 ring-4 ring-gold-300"
+      >
+        AM
+      </span>
+      <div class="min-w-0">
+        <p class="truncate text-[20px] font-semibold text-ink">Alex Morgan</p>
+        <p class="truncate text-[15px] text-ink-muted">alex@example.com</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Language: a row showing the picked language, opening the Language screen -->
+  <section class="relative mx-5 mt-8">
+    <h2 class="mb-2 pl-1 text-[13px] font-semibold tracking-wide text-ink-muted uppercase">
+      Language
+    </h2>
+    <a
+      class="flex h-16 items-center gap-4 rounded-3xl bg-cream-50 px-5 shadow-lg shadow-forest-800/5 ring-1 ring-cream-200 active:bg-cream-100"
+      href="#"
+    >
+      <!-- Globe on a green tile -->
+      <span
+        class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-forest-500/15 text-forest-600"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="12" cy="12" r="8.5" />
+          <path
+            d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"
+          />
+        </svg>
+      </span>
+      <span class="flex-1 text-[17px] text-ink">App language</span>
+      <span class="text-[17px] text-ink-muted">English</span>
+      <!-- Chevron -->
+      <svg
+        class="size-4 shrink-0 text-ink-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- Security: a row that opens the Change password screen -->
+  <section class="relative mx-5 mt-7">
+    <h2 class="mb-2 pl-1 text-[13px] font-semibold tracking-wide text-ink-muted uppercase">
+      Security
+    </h2>
+    <a
+      class="flex h-16 items-center gap-4 rounded-3xl bg-cream-50 px-5 shadow-lg shadow-forest-800/5 ring-1 ring-cream-200 active:bg-cream-100"
+      href="#"
+    >
+      <!-- Padlock on a green tile -->
+      <span
+        class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-forest-500/15 text-forest-600"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+          <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="flex-1 text-[17px] text-ink">Change password</span>
+      <!-- Chevron -->
+      <svg
+        class="size-4 shrink-0 text-ink-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- Support -->
+  <section class="relative mx-5 mt-7">
+    <h2 class="mb-2 pl-1 text-[13px] font-semibold tracking-wide text-ink-muted uppercase">
+      Support
+    </h2>
+    <a
+      class="flex h-16 items-center gap-4 rounded-3xl bg-cream-50 px-5 shadow-lg shadow-forest-800/5 ring-1 ring-cream-200 active:bg-cream-100"
+      href="#"
+    >
+      <!-- Speech bubble on a gold tile -->
+      <span
+        class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gold-300/50 text-gold-500"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5Z"
+          />
+          <path d="M8.5 9h7M8.5 12.5h4.5" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="flex-1">
+        <span class="block text-[17px] text-ink">Contact support</span>
+        <span class="block text-[13px] text-ink-muted">We usually reply within a day</span>
+      </span>
+      <!-- Chevron -->
+      <svg
+        class="size-4 shrink-0 text-ink-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- Legal: Terms of Service and Privacy Policy, as rows in one card -->
+  <section class="relative mx-5 mt-7">
+    <h2 class="mb-2 pl-1 text-[13px] font-semibold tracking-wide text-ink-muted uppercase">
+      Legal
+    </h2>
+    <ul
+      class="divide-y divide-cream-200 overflow-hidden rounded-3xl bg-cream-50 shadow-lg shadow-forest-800/5 ring-1 ring-cream-200"
+    >
+      <li>
+        <a class="flex h-[52px] items-center px-5 active:bg-cream-100" href="#">
+          <span class="flex-1 text-[17px] text-ink">Terms of Service</span>
+          <!-- Chevron -->
+          <svg
+            class="size-4 shrink-0 text-ink-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a class="flex h-[52px] items-center px-5 active:bg-cream-100" href="#">
+          <span class="flex-1 text-[17px] text-ink">Privacy Policy</span>
+          <!-- Chevron -->
+          <svg
+            class="size-4 shrink-0 text-ink-muted"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Sign out: filled red button, with the Delete account link under it -->
+  <div class="relative mx-5 mt-8 pb-10">
+    <button
+      type="button"
+      class="flex h-14 w-full items-center justify-center gap-2 rounded-full text-[17px] font-semibold bg-red-700 text-cream-50 shadow-lg shadow-red-700/25 active:bg-red-800"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M14 4.5H7A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h7" />
+        <path d="M10.5 12h10M17 8.5l3.5 3.5-3.5 3.5" />
+      </svg>
+      Sign out
+    </button>
+
+    <!-- Delete account: plain red text, set apart from Sign out -->
+    <button type="button" class="mx-auto mt-4 block text-[15px] font-medium text-red-700">
+      Delete account
+    </button>
+  </div>
+</div>
+
+<!-- Tab bar, still at the bottom while the content scrolls -->
+<app-tab-bar class="shrink-0" active="profile" />

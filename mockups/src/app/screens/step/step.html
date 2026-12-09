@@ -1,0 +1,278 @@
+<!-- Card at the top: cream, framed by a thin gold ring, with a quit cross, the step's title and progress -->
+<header
+  class="mx-5 mt-[62px] rounded-3xl bg-cream-50 px-5 pt-4 pb-5 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)]"
+>
+  <div class="flex items-center gap-2">
+    <!-- Quit: cross, top left; asks to confirm, then goes back to home -->
+    <button
+      class="-ml-2 flex size-9 shrink-0 items-center justify-center rounded-full text-ink-muted"
+      type="button"
+      aria-label="Quit the step"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <h1 class="font-serif text-[22px] leading-tight text-forest-700">{{ title }}</h1>
+  </div>
+
+  <!-- Progress: a gold bar filling a cream track, with the count beside it -->
+  <div class="mt-3 flex items-center gap-3">
+    <div
+      class="h-3 flex-1 overflow-hidden rounded-full bg-cream-200"
+      role="progressbar"
+      aria-label="Progress"
+      [attr.aria-valuenow]="current()"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="total"
+    >
+      <div
+        class="h-full rounded-full bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 shadow-[inset_0_1px_0_rgb(255_255_255/0.55)]"
+        [style.width.%]="percent()"
+      ></div>
+    </div>
+    <span class="text-[15px] font-bold text-ink-muted tabular-nums"
+      >{{ current() }} / {{ total }}</span
+    >
+  </div>
+</header>
+
+@if (content() === 'text') {
+  <!-- Text card: cream, framed like the card above, holding the step's text -->
+  <section
+    class="mx-5 mt-5 rounded-3xl bg-cream-50 px-5 py-5 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)]"
+  >
+    <p class="text-[17px] leading-snug text-ink">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
+      labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+      laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+  </section>
+
+  <!-- Continue: goes on to the next step; pinned to the bottom, clear of the home indicator,
+       styled like a gold medallion -->
+  <a
+    class="mx-5 mt-auto mb-[46px] flex h-[52px] items-center justify-center rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-[17px] font-bold text-forest-800 outline-2 outline-offset-[3px] outline-gold-200/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600),0_10px_24px_rgb(0_0_0/0.35)] active:translate-y-0.5"
+    href="#"
+  >
+    Continue
+  </a>
+} @else if (content() === 'lesson') {
+  <!-- Lesson card: cream, framed like the card above, ending the step with its lesson:
+       a gold badge with a lamp, the lesson's title and its moral -->
+  <section
+    class="mx-5 mt-5 rounded-3xl bg-cream-50 px-5 pt-6 pb-6 text-center outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)]"
+  >
+    <!-- Badge: lit lamp on a gold medallion -->
+    <span
+      class="mx-auto flex size-16 items-center justify-center rounded-full bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-forest-800 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),0_3px_0_var(--color-gold-600)]"
+    >
+      <svg
+        class="size-8"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M9 17.5h6M10 20.5h4M12 3.5a5.5 5.5 0 0 0-3.3 9.9c.8.6 1.3 1.5 1.3 2.5v1.6h4v-1.6c0-1 .5-1.9 1.3-2.5A5.5 5.5 0 0 0 12 3.5Z"
+        />
+      </svg>
+    </span>
+
+    <p class="mt-4 text-[13px] font-bold tracking-widest text-gold-500 uppercase">Lesson</p>
+    <h2 class="mt-1 font-serif text-[24px] leading-snug text-forest-700">{{ lesson.title }}</h2>
+
+    <!-- Divider: a short gold line with a dot in the middle -->
+    <div class="mx-auto my-4 flex w-24 items-center gap-2">
+      <span class="h-px flex-1 bg-gold-300"></span>
+      <span class="size-1.5 rounded-full bg-gold-400"></span>
+      <span class="h-px flex-1 bg-gold-300"></span>
+    </div>
+
+    <p class="text-[17px] leading-snug text-ink">{{ lesson.moral }}</p>
+  </section>
+
+  <!-- Finish: ends the step and goes back to home; pinned to the bottom, clear of the home indicator,
+       styled like a gold medallion -->
+  <a
+    class="mx-5 mt-auto mb-[46px] flex h-[52px] items-center justify-center rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-[17px] font-bold text-forest-800 outline-2 outline-offset-[3px] outline-gold-200/70 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600),0_10px_24px_rgb(0_0_0/0.35)] active:translate-y-0.5"
+    href="#"
+  >
+    Finish
+  </a>
+} @else if (ask(); as ask) {
+  <!-- Ask card: cream, framed like the card above, with a prompt and its rows: answers lettered A to D
+       for a multiple choice question, moments numbered 1 to 4 for a chronology.
+       Until checked, every row is drawn the same; once checked, right rows are green and wrong ones red. -->
+  <section
+    class="mx-5 mt-5 rounded-3xl bg-cream-50 px-5 py-5 outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_10px_24px_rgb(0_0_0/0.35)]"
+  >
+    <h2 class="font-serif text-[20px] leading-snug text-forest-700">{{ ask.prompt }}</h2>
+
+    <!-- Rows: one per line, each with its badge in a small circle -->
+    <ul class="mt-4 flex flex-col gap-3">
+      @for (row of ask.rows; track $index) {
+        <li>
+          <button
+            class="flex w-full items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[16px] leading-snug"
+            type="button"
+            [class]="rowClasses[row.mark]"
+          >
+            <span
+              class="flex size-7 shrink-0 items-center justify-center rounded-full text-[14px] font-bold"
+              [class]="badgeClasses[row.mark]"
+            >
+              {{ row.badge }}
+            </span>
+            <span class="flex-1">{{ row.text }}</span>
+            @if (row.mark === 'right') {
+              <!-- Check: a right row -->
+              <svg
+                class="size-5 shrink-0 text-forest-500"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+            } @else if (row.mark === 'wrong') {
+              <!-- Cross: a wrong row -->
+              <svg
+                class="size-5 shrink-0 text-red-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            }
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  @if (result() !== 'pending') {
+    <!-- Result sheet: pinned to the bottom, cream with a rounded top, saying how the answer turned out,
+         with a Continue button clear of the home indicator -->
+    <aside
+      class="mt-auto rounded-t-3xl bg-cream-50 px-5 pt-5 pb-[46px] shadow-[0_-10px_30px_rgb(0_0_0/0.35)]"
+    >
+      @if (result() === 'success') {
+        <div class="flex items-center gap-3">
+          <!-- Check in a green circle -->
+          <span
+            class="flex size-10 items-center justify-center rounded-full bg-forest-500 text-cream-50"
+          >
+            <svg
+              class="size-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </span>
+          <h3 class="font-serif text-[24px] leading-tight text-forest-700">Well done!</h3>
+        </div>
+        <p class="mt-2 text-[16px] leading-snug text-ink">That is exactly right. Keep it going.</p>
+      } @else {
+        <div class="flex items-center gap-3">
+          <!-- Cross in a red circle -->
+          <span class="flex size-10 items-center justify-center rounded-full bg-red-400 text-white">
+            <svg
+              class="size-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </span>
+          <h3 class="font-serif text-[24px] leading-tight text-red-800">Not quite</h3>
+        </div>
+        <p class="mt-2 text-[16px] leading-snug text-ink">The right answer is in green.</p>
+      }
+
+      <!-- Continue: styled like a gold medallion -->
+      <a
+        class="mt-5 flex h-[52px] items-center justify-center rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-[17px] font-bold text-forest-800 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600)] active:translate-y-0.5"
+        href="#"
+      >
+        Continue
+      </a>
+    </aside>
+  }
+}
+
+@if (quitting()) {
+  <!-- Quit modal: dims the whole screen behind the card -->
+  <div
+    class="absolute inset-0 z-10 flex items-center justify-center bg-forest-900/70 px-8 backdrop-blur-[2px]"
+  >
+    <!-- Card: cream, framed by a thin gold ring, warning that the step's progress will be lost -->
+    <div
+      class="w-full rounded-3xl bg-cream-50 px-6 pt-8 pb-6 text-center outline-2 outline-offset-[3px] outline-gold-300/70 shadow-[0_20px_50px_rgb(0_0_0/0.45)]"
+      role="alertdialog"
+      aria-modal="true"
+      aria-label="Quit the step?"
+    >
+      <!-- Warning: triangle with an exclamation mark, in a soft red circle -->
+      <span
+        class="mx-auto flex size-14 items-center justify-center rounded-full bg-red-50 text-red-400"
+      >
+        <svg
+          class="size-8"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M10.3 4.2 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z"
+          />
+          <path d="M12 9.5v4.5M12 17.2h.01" />
+        </svg>
+      </span>
+
+      <h2 class="mt-4 font-serif text-[26px] leading-tight text-forest-700">Quit this step?</h2>
+      <p class="mt-3 text-[17px] leading-snug text-ink">
+        Your progress in this step will be lost, and you will have to start it again from the
+        beginning.
+      </p>
+
+      <!-- Keep going: stays in the step; styled like a gold medallion -->
+      <a
+        class="mt-7 flex h-[52px] items-center justify-center rounded-2xl bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 text-[17px] font-bold text-forest-800 shadow-[inset_0_2px_0_rgb(255_255_255/0.55),inset_0_-3px_0_rgb(0_0_0/0.12),0_3px_0_var(--color-gold-600)] active:translate-y-0.5"
+        href="#"
+      >
+        Keep going
+      </a>
+
+      <!-- Quit: leaves the step and goes back to home -->
+      <a class="mt-4 block text-[16px] font-bold text-red-400" href="#">Quit</a>
+    </div>
+  </div>
+}

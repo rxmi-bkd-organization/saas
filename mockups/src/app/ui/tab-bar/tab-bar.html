@@ -1,0 +1,44 @@
+<nav class="flex h-[50px]">
+  <!-- Home: house -->
+  <a
+    class="flex flex-1 flex-col items-center justify-center gap-0.5 pt-1"
+    [class.text-forest-600]="active() === 'home'"
+    [class.text-ink-muted]="active() !== 'home'"
+    href="#"
+  >
+    <svg
+      class="size-[26px]"
+      viewBox="0 0 24 24"
+      [attr.fill]="active() === 'home' ? 'currentColor' : 'none'"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19Z"
+      />
+    </svg>
+    <span class="text-[10px] font-medium">Home</span>
+  </a>
+
+  <!-- Profile: user -->
+  <a
+    class="flex flex-1 flex-col items-center justify-center gap-0.5 pt-1"
+    [class.text-forest-600]="active() === 'profile'"
+    [class.text-ink-muted]="active() !== 'profile'"
+    href="#"
+  >
+    <svg
+      class="size-[26px]"
+      viewBox="0 0 24 24"
+      [attr.fill]="active() === 'profile' ? 'currentColor' : 'none'"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    >
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0Z" stroke-linejoin="round" />
+    </svg>
+    <span class="text-[10px] font-medium">Profile</span>
+  </a>
+</nav>

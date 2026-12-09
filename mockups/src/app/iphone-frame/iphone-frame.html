@@ -1,0 +1,38 @@
+<!-- Phone body: the black bezel around the screen -->
+<div class="rounded-[74px] bg-neutral-950 p-3 shadow-2xl ring-2 ring-neutral-500">
+  <!-- Screen: 402×874 display, clips everything to its rounded corners -->
+  <div
+    class="relative h-[874px] w-[402px] overflow-hidden rounded-[62px] bg-white font-[-apple-system,BlinkMacSystemFont,'SF_Pro_Text',system-ui,sans-serif]"
+  >
+    <!-- Screen content: whatever is put inside <app-iphone-frame>, scrolls when too tall -->
+    <div class="absolute inset-0 overflow-y-auto [scrollbar-width:none]">
+      <ng-content />
+    </div>
+
+    <!-- Status bar: drawn over the content, clicks pass through it -->
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 flex h-[54px] items-center"
+      [class.text-black]="statusBar() === 'dark'"
+      [class.text-white]="statusBar() === 'light'"
+    >
+      <!-- Clock, centered in the space left of the Dynamic Island -->
+      <app-clock class="w-[138px] pt-1 text-center" />
+      <!-- Status icons, centered in the space right of the Dynamic Island -->
+      <div class="ml-auto flex w-[138px] items-center justify-center gap-[7px] pt-1">
+        <app-cellular-signal />
+        <app-wifi />
+        <app-battery />
+      </div>
+    </div>
+
+    <!-- Dynamic Island: black pill at the top center -->
+    <app-dynamic-island class="pointer-events-none absolute top-[11px] left-1/2 -translate-x-1/2" />
+
+    <!-- Home indicator: thin bar at the bottom center -->
+    <div
+      class="pointer-events-none absolute bottom-2 left-1/2 h-[5px] w-[139px] -translate-x-1/2 rounded-full"
+      [class.bg-black]="homeIndicator() === 'dark'"
+      [class.bg-white]="homeIndicator() === 'light'"
+    ></div>
+  </div>
+</div>

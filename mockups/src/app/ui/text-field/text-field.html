@@ -1,0 +1,16 @@
+<label class="flex flex-col gap-2">
+  <span class="pl-1 text-sm font-medium text-ink">{{ label() }}</span>
+  <!-- Input box: cream fill, green ring on focus -->
+  <span
+    class="flex h-14 items-center gap-3 rounded-2xl bg-cream-100 px-4 text-ink-muted ring-1 ring-cream-300 transition focus-within:bg-cream-50 focus-within:ring-2 focus-within:ring-forest-500"
+  >
+    <ng-content select="[leading]" />
+    <input
+      class="min-w-0 flex-1 bg-transparent text-[17px] text-ink outline-none placeholder:text-ink-muted/70"
+      [type]="type()"
+      [placeholder]="placeholder()"
+      [value]="value()"
+    />
+    <ng-content select="[trailing]" />
+  </span>
+</label>
