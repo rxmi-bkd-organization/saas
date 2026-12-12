@@ -10,6 +10,14 @@ export const en = {
       submit: "Forgot Password",
     },
   },
+  onboarding: {
+    welcome: {
+      welcome: "Welcome",
+      getStarted: "Get started",
+      alreadyHaveAccount: "Already have an account ?",
+      signIn: "Sign in",
+    },
+  },
   profile: {
     title: "Profile Screen",
     email: "E-mail: {{email}}",
