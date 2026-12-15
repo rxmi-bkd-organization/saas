@@ -66,6 +66,16 @@ export const en = {
       minutesADay: "{{minutes}} minutes a day",
       names: { 5: "Casual", 10: "Regular", 15: "Serious", 20: "Intense" },
     },
+    reminder: {
+      title: "When should I remind you?",
+      subtitle: "A daily notification, so you never miss a day.",
+      options: {
+        morning: { name: "In the morning", time: "8:00 AM" },
+        lunchtime: { name: "At lunchtime", time: "12:30 PM" },
+        evening: { name: "In the evening", time: "8:00 PM" },
+      },
+      skip: "Don't remind me",
+    },
   },
   profile: {
     title: "Profile Screen",

@@ -68,6 +68,16 @@ export const fr: typeof en = {
       minutesADay: "{{minutes}} minutes par jour",
       names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
     },
+    reminder: {
+      title: "Quand dois-je vous rappeler ?",
+      subtitle: "Une notification par jour, pour ne jamais manquer un jour.",
+      options: {
+        morning: { name: "Le matin", time: "08:00" },
+        lunchtime: { name: "À midi", time: "12:30" },
+        evening: { name: "Le soir", time: "20:00" },
+      },
+      skip: "Ne pas me rappeler",
+    },
   },
   profile: {
     title: "Écran de profil",

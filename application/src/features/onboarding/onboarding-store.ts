@@ -4,6 +4,7 @@ import type { AgeRange } from "./models/age-range";
 import type { DailyGoal } from "./models/daily-goal";
 import type { Gender } from "./models/gender";
 import type { KnowledgeLevel } from "./models/knowledge-level";
+import type { Reminder } from "./models/reminder";
 import type { TopicId } from "./models/topic";
 
 type OnboardingState = {
@@ -17,6 +18,8 @@ type OnboardingState = {
   setKnowledgeLevel: (knowledgeLevel: KnowledgeLevel) => void;
   dailyGoal: DailyGoal | null;
   setDailyGoal: (dailyGoal: DailyGoal) => void;
+  reminder: Reminder | null;
+  setReminder: (reminder: Reminder) => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()((set, get) => {
@@ -52,6 +55,11 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     set(update);
   }
 
+  function setReminder(reminder: Reminder) {
+    const update: Partial<OnboardingState> = { reminder };
+    set(update);
+  }
+
   const initialState: OnboardingState = {
     interests: [],
     toggleInterest,
@@ -63,6 +71,8 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     setKnowledgeLevel,
     dailyGoal: null,
     setDailyGoal,
+    reminder: null,
+    setReminder,
   };
 
   return initialState;

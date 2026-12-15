@@ -51,3 +51,7 @@ _Avoid_: Level, skill, expertise
 **Daily Goal**:
 The number of minutes a day the User wants to spend learning, picked during onboarding: 5, 10, 15 or 20. The User can change it any time.
 _Avoid_: Target, objective, streak
+
+**Reminder**:
+The moment of the day the User wants a daily notification to come back and learn, picked during onboarding: morning, lunchtime or evening. The User can also choose to get none.
+_Avoid_: Notification, alarm, schedule
