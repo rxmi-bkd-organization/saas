@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text } from "react-native";
 
@@ -8,7 +9,9 @@ import { REMINDER_MOMENTS } from "@/features/onboarding/models/reminder";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 import { fontSizes, fontWeights, palette, spacing } from "@/shared/theme";
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/goal-motivation");
+}
 
 export function ReminderScreen() {
   const { t } = useTranslation();
