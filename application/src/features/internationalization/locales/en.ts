@@ -60,6 +60,12 @@ export const en = {
         advanced: { name: "Advanced", description: "I know it well" },
       },
     },
+    dailyGoal: {
+      title: "How much time a day?",
+      subtitle: "You can change it any time.",
+      minutesADay: "{{minutes}} minutes a day",
+      names: { 5: "Casual", 10: "Regular", 15: "Serious", 20: "Intense" },
+    },
   },
   profile: {
     title: "Profile Screen",

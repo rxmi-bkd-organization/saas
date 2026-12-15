@@ -47,3 +47,7 @@ _Avoid_: Age, age group, bracket
 **Knowledge Level**:
 How well the User says they already know the history of Islam, picked during onboarding: Beginner, Intermediate or Advanced.
 _Avoid_: Level, skill, expertise
+
+**Daily Goal**:
+The number of minutes a day the User wants to spend learning, picked during onboarding: 5, 10, 15 or 20. The User can change it any time.
+_Avoid_: Target, objective, streak
