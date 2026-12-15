@@ -6,10 +6,12 @@ type GoldButtonProps = Omit<PressableProps, "children" | "style"> & {
   label: string;
 };
 
-export function GoldButton({ label, ...props }: GoldButtonProps) {
+export function GoldButton({ label, disabled, ...props }: GoldButtonProps) {
+  const labelStyle = [styles.label, disabled && styles.labelDisabled];
+
   return (
-    <Pressable accessibilityRole="button" style={styles.button} {...props}>
-      <Text style={styles.label}>{label}</Text>
+    <Pressable accessibilityRole="button" disabled={disabled} style={styles.button} {...props}>
+      <Text style={labelStyle}>{label}</Text>
     </Pressable>
   );
 }
@@ -28,5 +30,8 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     fontWeight: fontWeights.bold,
     color: palette.forest800,
+  },
+  labelDisabled: {
+    color: palette.inkMuted,
   },
 });

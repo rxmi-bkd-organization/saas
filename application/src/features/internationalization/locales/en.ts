@@ -1,4 +1,7 @@
 export const en = {
+  common: {
+    back: "Back",
+  },
   auth: {
     login: {
       title: "Log in Screen",
@@ -11,11 +14,24 @@ export const en = {
     },
   },
   onboarding: {
+    continue: "Continue",
     welcome: {
       welcome: "Welcome",
       getStarted: "Get started",
       alreadyHaveAccount: "Already have an account ?",
       signIn: "Sign in",
+    },
+    interests: {
+      title: "What interests you in the history of Islam?",
+      subtitle: "Pick as many as you like.",
+      topics: {
+        "prophet-life": "The life of the Prophet",
+        companions: "The Companions",
+        caliphates: "The Caliphates",
+        "golden-age": "The Golden Age of science",
+        "al-andalus": "Al-Andalus",
+        "ottoman-empire": "The Ottoman Empire",
+      },
     },
   },
   profile: {
