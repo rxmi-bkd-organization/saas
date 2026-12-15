@@ -41,6 +41,16 @@ export const en = {
         woman: "A woman",
       },
     },
+    ageRange: {
+      title: "What's your age range?",
+      subtitle: "Pick one.",
+      options: {
+        "15-24": "15–24",
+        "25-34": "25–34",
+        "35-44": "35–44",
+        "45-plus": "45+",
+      },
+    },
   },
   profile: {
     title: "Profile Screen",

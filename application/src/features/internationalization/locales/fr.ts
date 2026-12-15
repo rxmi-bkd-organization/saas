@@ -43,6 +43,16 @@ export const fr: typeof en = {
         woman: "Une femme",
       },
     },
+    ageRange: {
+      title: "Quelle est votre tranche d'âge ?",
+      subtitle: "Choisissez-en une.",
+      options: {
+        "15-24": "15–24",
+        "25-34": "25–34",
+        "35-44": "35–44",
+        "45-plus": "45+",
+      },
+    },
   },
   profile: {
     title: "Écran de profil",
