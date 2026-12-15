@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { ChoiceRow } from "@/features/onboarding/components/choice-row";
@@ -12,7 +13,9 @@ const BARS: Record<KnowledgeLevel, 1 | 2 | 3> = {
   advanced: 3,
 };
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/daily-goal");
+}
 
 export function KnowledgeLevelScreen() {
   const { t } = useTranslation();
