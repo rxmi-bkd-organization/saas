@@ -1,6 +1,9 @@
 import type { en } from "./en";
 
 export const fr: typeof en = {
+  common: {
+    back: "Retour",
+  },
   auth: {
     login: {
       title: "Écran de connexion",
@@ -13,11 +16,24 @@ export const fr: typeof en = {
     },
   },
   onboarding: {
+    continue: "Continuer",
     welcome: {
       welcome: "Bienvenue",
       getStarted: "Commencer",
       alreadyHaveAccount: "Vous avez déjà un compte ?",
       signIn: "Se connecter",
+    },
+    interests: {
+      title: "Qu'est-ce qui vous intéresse dans l'histoire de l'Islam ?",
+      subtitle: "Choisissez-en autant que vous voulez.",
+      topics: {
+        "prophet-life": "La vie du Prophète",
+        companions: "Les Compagnons",
+        caliphates: "Les Califats",
+        "golden-age": "L'âge d'or des sciences",
+        "al-andalus": "Al-Andalus",
+        "ottoman-empire": "L'Empire ottoman",
+      },
     },
   },
   profile: {
