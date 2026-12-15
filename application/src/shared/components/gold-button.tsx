@@ -16,7 +16,6 @@ export function GoldButton({ label, ...props }: GoldButtonProps) {
 
 const styles = StyleSheet.create({
   button: {
-    width: "100%",
     paddingVertical: spacing.lg,
     alignItems: "center",
     justifyContent: "center",

@@ -92,11 +92,11 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   bottomContent: {
-    alignItems: "center",
     gap: spacing.lg,
   },
   alreadyHaveAnAccount: {
     fontSize: fontSizes.base,
+    textAlign: "center",
     color: withOpacity(palette.cream50, 0.75),
   },
   signIn: {
