@@ -35,6 +35,14 @@ export const fr: typeof en = {
         "ottoman-empire": "L'Empire ottoman",
       },
     },
+    gender: {
+      title: "Êtes-vous un homme ou une femme ?",
+      subtitle: "Pour que l'on s'adresse à vous comme il faut.",
+      options: {
+        man: "Un homme",
+        woman: "Une femme",
+      },
+    },
   },
   profile: {
     title: "Écran de profil",
