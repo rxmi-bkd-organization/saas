@@ -39,3 +39,7 @@ _Avoid_: Preference
 **Gender**:
 Whether the User is a man or a woman, picked during onboarding so the app addresses them the right way.
 _Avoid_: Sex
+
+**Age Range**:
+The bracket of years the User's age falls into, picked during onboarding so the app can tailor what it offers them. The app never asks for an exact age.
+_Avoid_: Age, age group, bracket
