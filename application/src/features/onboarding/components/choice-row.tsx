@@ -37,6 +37,8 @@ export function ChoiceRow({ label, selected, onPress, icon }: ChoiceRowProps) {
 const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
     borderRadius: radii["2xl"],
