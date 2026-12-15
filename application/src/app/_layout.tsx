@@ -32,10 +32,11 @@ export default function RootLayout() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={isAuthenticated}>
+      <Stack.Protected guard={isAuthenticated} redirectTo={"/welcome"}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>
       <Stack.Protected guard={!isAuthenticated}>
+        <Stack.Screen name="(onboarding)" />
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
     </Stack>

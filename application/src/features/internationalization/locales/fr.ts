@@ -12,6 +12,14 @@ export const fr: typeof en = {
       submit: "Mot de passe oublié",
     },
   },
+  onboarding: {
+    welcome: {
+      welcome: "Bienvenue",
+      getStarted: "Commencer",
+      alreadyHaveAccount: "Vous avez déjà un compte ?",
+      signIn: "Se connecter",
+    },
+  },
   profile: {
     title: "Écran de profil",
     email: "E-mail : {{email}}",
