@@ -62,6 +62,12 @@ export const fr: typeof en = {
         advanced: { name: "Avancé", description: "Je la connais bien" },
       },
     },
+    dailyGoal: {
+      title: "Combien de temps par jour ?",
+      subtitle: "Vous pouvez le changer à tout moment.",
+      minutesADay: "{{minutes}} minutes par jour",
+      names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
+    },
   },
   profile: {
     title: "Écran de profil",
