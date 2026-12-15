@@ -57,7 +57,7 @@ The screens are split into two galleries, each its own lazy-loaded route in `src
 - Every other onboarding screen is drawn on `onboarding-page` (see below): the deep green gradient, a back button, a question in the serif with an optional line under it, and a gold "Continue" button pinned to the bottom. Answers are cream rows (`choice-row`) with an empty round gold box on the right, none picked. Their labels and values are constants in each screen's `.ts`:
   - `interests`: "What interests you in the history of Islam?", "Pick as many as you like.", one row per topic
   - `gender`: "Are you a man or a woman?", "So we can speak to you the right way.", two cream tiles side by side, "A man" and "A woman", each with a gold medallion holding a figure (the woman's in a headscarf)
-  - `age-range`: "What's your age range?", one row per range (15–25, 25–35, 35–45, 45+)
+  - `age-range`: "What's your age range?", one row per range (15–24, 25–34, 35–44, 45+)
   - `social-proof-reviews`: "You're in good company" with how many learners use the app, a card with the average rating and five gold stars, and two learners' reviews in cream cards
   - `knowledge-level`: "How would you rate your knowledge of the history of Islam?", one row per level (Beginner, Intermediate, Advanced) with a line saying what it means and gold bars filled by level
   - `first-topic`: "What would you like to explore first?", one row per topic picked on `interests`

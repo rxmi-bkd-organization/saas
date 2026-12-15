@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { ChoiceRow } from "@/features/onboarding/components/choice-row";
@@ -6,7 +7,9 @@ import { OnboardingQuestionLayout } from "@/features/onboarding/components/onboa
 import { GENDERS } from "@/features/onboarding/models/gender";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/age-range");
+}
 
 export function GenderScreen() {
   const { t } = useTranslation();

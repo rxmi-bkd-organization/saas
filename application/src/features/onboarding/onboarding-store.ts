@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import type { AgeRange } from "./models/age-range";
 import type { Gender } from "./models/gender";
 import type { TopicId } from "./models/topic";
 
@@ -8,6 +9,8 @@ type OnboardingState = {
   toggleInterest: (topicId: TopicId) => void;
   gender: Gender | null;
   setGender: (gender: Gender) => void;
+  ageRange: AgeRange | null;
+  setAgeRange: (ageRange: AgeRange) => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()((set, get) => {
@@ -28,11 +31,18 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     set(update);
   }
 
+  function setAgeRange(ageRange: AgeRange) {
+    const update: Partial<OnboardingState> = { ageRange };
+    set(update);
+  }
+
   const initialState: OnboardingState = {
     interests: [],
     toggleInterest,
     gender: null,
     setGender,
+    ageRange: null,
+    setAgeRange,
   };
 
   return initialState;
