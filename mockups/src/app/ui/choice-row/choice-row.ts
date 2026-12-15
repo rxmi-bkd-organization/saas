@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
   selector: 'app-choice-row',
   host: {
     class:
-      'flex min-h-[60px] w-full items-center gap-4 rounded-2xl bg-cream-50 px-5 py-3 text-left text-[17px] font-medium text-forest-800 shadow-[0_6px_16px_rgb(0_0_0/0.25)]',
+      'flex w-full items-center gap-3 rounded-2xl border-2 border-transparent bg-cream-50 px-5 py-3 text-left text-lg font-medium text-forest-800',
   },
   template: `
     <ng-content select="[leading]" />

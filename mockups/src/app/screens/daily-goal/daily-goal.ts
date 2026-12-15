@@ -16,7 +16,7 @@ const GOALS: readonly Goal[] = [
 ];
 
 /**
- * Daily goal screen: an onboarding screen, shown after First topic.
+ * Daily goal screen: an onboarding screen, shown after Knowledge level.
  * Asks how much time a day the User wants to learn: four goals, none picked.
  */
 @Component({

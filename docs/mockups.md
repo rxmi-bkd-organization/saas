@@ -48,26 +48,25 @@ The status bar and the home indicator are black by default. Over a dark screen t
 
 The screens are split into two galleries, each its own lazy-loaded route in `src/app/app.routes.ts`:
 
-- `/onboarding` (`src/app/galleries/onboarding/`): the onboarding screens, in the order they show: `welcome`, `interests`, `gender`, `age-range`, `social-proof-reviews`, `knowledge-level`, `first-topic`, `daily-goal`, `reminder`, `goal-motivation`, `first-name`, `social-proof-results`, `plan-ready` and `commitment`
+- `/onboarding` (`src/app/galleries/onboarding/`): the onboarding screens, in the order they show: `welcome`, `interests`, `gender`, `age-range`, `social-proof-reviews`, `knowledge-level`, `daily-goal`, `reminder`, `goal-motivation`, `first-name`, `social-proof-results`, `plan-ready` and `commitment`
 - `/application` (`src/app/galleries/application/`): every other screen listed below
 
 `src/app/app.html` has a switch fixed at the top left of the window, with an "Onboarding" and an "Application" tab, to switch between them; the selected tab is filled in deep green. It floats over the page, with no header bar behind it. At the top right, also fixed, `src/app/app-icons/` shows the app's home screen icons: the gold tasbih on the deep green gradient, in a rounded square for iOS and a circle (the adaptive icon's mask) for Android. Any other path redirects to `/onboarding`. A gallery shows each of its screens in its own iPhone frame with a caption, three per row, in order from left to right. The page scrolls sideways when the window is narrower than three frames. Add a new screen to the gallery it belongs to. Screens are components in `src/app/screens/`:
 
-- `welcome`: the first onboarding screen, on the same deep green gradient as `splash`: the logo on a large faint rosette in a soft gold glow, "Welcome" in the serif and a tagline, then, pinned to the bottom, a gold "Get started" button styled like the step medallions and an "Already have an account? Sign in" link
+- `welcome`: the first onboarding screen, on the same deep green gradient as `splash`: the logo on a large faint rosette in a soft gold glow, "Welcome" in the serif, then, pinned to the bottom, a gold "Get started" button and an "Already have an account? Sign in" link
 - Every other onboarding screen is drawn on `onboarding-page` (see below): the deep green gradient, a back button, a question in the serif with an optional line under it, and a gold "Continue" button pinned to the bottom. Answers are cream rows (`choice-row`) with an empty round gold box on the right, none picked. Their labels and values are constants in each screen's `.ts`:
   - `interests`: "What interests you in the history of Islam?", "Pick as many as you like.", one row per topic
-  - `gender`: "Are you a man or a woman?", "So we can speak to you the right way.", two cream tiles side by side, "A man" and "A woman", each with a gold medallion holding a figure (the woman's in a headscarf)
+  - `gender`: "Are you a man or a woman?", "So we can speak to you the right way.", two rows, "A man" and "A woman", each with a gold medallion holding a figure (the woman's in a headscarf) on the left
   - `age-range`: "What's your age range?", one row per range (15–24, 25–34, 35–44, 45+)
   - `social-proof-reviews`: "You're in good company" with how many learners use the app, a card with the average rating and five gold stars, and two learners' reviews in cream cards
   - `knowledge-level`: "How would you rate your knowledge of the history of Islam?", one row per level (Beginner, Intermediate, Advanced) with a line saying what it means and gold bars filled by level
-  - `first-topic`: "What would you like to explore first?", one row per topic picked on `interests`
-  - `daily-goal`: "How much time a day?", one row per goal (5, 10, 15, 20 minutes), the minutes in a small gold medallion and the goal's name (Casual to Intense) under it
+  - `daily-goal`: "How much time a day?", one row per goal (5, 10, 15, 20 minutes), the goal's name (Casual to Intense) under it
   - `reminder`: "When should I remind you?", one row per moment of the day (morning, lunchtime, evening) with a sun or moon icon and its time, and a "Don't remind me" link
-  - `goal-motivation`: "10 minutes a day adds up", following the daily goal: an hourglass on a gold medallion and a cream card with the time spent and steps done in a week, a month and a year
+  - `goal-motivation`: "10 minutes a day adds up", following the daily goal: a cream card with the time spent and steps done in a week, a month and a year
   - `first-name`: the sign up of the onboarding: "Create your account", "So I can call you by your name and save your progress.", then first name, email and password fields, all empty, and a "Create account" button
   - `social-proof-results`: "Learners like you keep going": a cream card with the share of learners with a daily goal still learning a month later, bars comparing it with learners without one, and a learner's review
-  - `plan-ready`: "Your plan is ready, Alex!", with the first name: a check on a gold medallion and a cream card summing up the answers (level, first topic, daily goal, reminder)
-  - `commitment`: "Make a commitment": a cream card with the pledge ("I, Alex, commit to learning 10 minutes a day for the next 7 days.") and a large gold medallion with a fingerprint to tap and hold, with no "Continue" button
+  - `plan-ready`: "Your plan is ready, Alex!", with the first name: a cream card summing up the answers (level, daily goal, reminder)
+  - `commitment`: "Make a commitment": a cream card with the pledge ("I, Alex, commit to learning 10 minutes a day for the next 7 days.") and a gold "I commit" button in place of "Continue"
 - `splash`: logo on deep green, shown while the app starts
 - `sign-in`: email and password, a "Forgot password?" link and a link to Sign up
 - `sign-up`: name, email, password with a strength meter, password confirmation and terms

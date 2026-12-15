@@ -12,7 +12,6 @@ interface PlanLine {
 
 const PLAN: readonly PlanLine[] = [
   { label: 'Level', value: 'Beginner' },
-  { label: 'Starting with', value: 'The life of the Prophet' },
   { label: 'Daily goal', value: '10 minutes' },
   { label: 'Reminder', value: '8:00 PM' },
 ];

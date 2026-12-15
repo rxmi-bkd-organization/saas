@@ -9,7 +9,7 @@ const DAILY_MINUTES = 10;
 
 /**
  * Commitment screen: the last onboarding screen, shown after Plan ready.
- * The User commits to their daily goal for a week by holding a gold medallion with a fingerprint.
+ * The User commits to their daily goal for a week by pressing the gold "I commit" button.
  */
 @Component({
   imports: [OnboardingPage],
