@@ -53,6 +53,15 @@ export const fr: typeof en = {
         "45-plus": "45+",
       },
     },
+    knowledgeLevel: {
+      title: "Comment évaluez-vous vos connaissances sur l'histoire de l'islam ?",
+      subtitle: "Choisissez-en un.",
+      options: {
+        beginner: { name: "Débutant", description: "Je débute" },
+        intermediate: { name: "Intermédiaire", description: "Je connais les grands événements" },
+        advanced: { name: "Avancé", description: "Je la connais bien" },
+      },
+    },
   },
   profile: {
     title: "Écran de profil",

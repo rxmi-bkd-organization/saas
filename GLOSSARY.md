@@ -43,3 +43,7 @@ _Avoid_: Sex
 **Age Range**:
 The bracket of years the User's age falls into, picked during onboarding so the app can tailor what it offers them. The app never asks for an exact age.
 _Avoid_: Age, age group, bracket
+
+**Knowledge Level**:
+How well the User says they already know the history of Islam, picked during onboarding: Beginner, Intermediate or Advanced.
+_Avoid_: Level, skill, expertise

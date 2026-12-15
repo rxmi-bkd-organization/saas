@@ -6,6 +6,7 @@ import { fontSizes, fontWeights, gradients, palette, radii, spacing } from "@/sh
 
 type ChoiceRowProps = {
   label: string;
+  detail?: string;
   selected: boolean;
   onPress: () => void;
   icon?: ReactNode;
@@ -21,14 +22,17 @@ function Check() {
   );
 }
 
-export function ChoiceRow({ label, selected, onPress, icon }: ChoiceRowProps) {
+export function ChoiceRow({ label, detail, selected, onPress, icon }: ChoiceRowProps) {
   const rowStyle = [styles.row, selected && styles.rowSelected];
   const boxStyle = [styles.box, selected && styles.boxSelected];
 
   return (
     <Pressable onPress={onPress} style={rowStyle}>
       {icon}
-      <Text style={styles.label}>{label}</Text>
+      <View style={styles.text}>
+        <Text style={styles.label}>{label}</Text>
+        {detail ? <Text style={styles.detail}>{detail}</Text> : null}
+      </View>
       <View style={boxStyle}>{selected && <Check />}</View>
     </Pressable>
   );
@@ -49,11 +53,17 @@ const styles = StyleSheet.create({
   rowSelected: {
     borderColor: palette.gold400,
   },
-  label: {
+  text: {
     flex: 1,
+  },
+  label: {
     fontSize: fontSizes.lg,
     fontWeight: fontWeights.medium,
     color: palette.forest800,
+  },
+  detail: {
+    fontSize: fontSizes.sm,
+    color: palette.inkMuted,
   },
   box: {
     width: BOX_SIZE,

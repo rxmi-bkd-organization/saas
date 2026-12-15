@@ -51,6 +51,15 @@ export const en = {
         "45-plus": "45+",
       },
     },
+    knowledgeLevel: {
+      title: "How would you rate your knowledge of the history of Islam?",
+      subtitle: "Pick one.",
+      options: {
+        beginner: { name: "Beginner", description: "I'm just getting started" },
+        intermediate: { name: "Intermediate", description: "I know the main events" },
+        advanced: { name: "Advanced", description: "I know it well" },
+      },
+    },
   },
   profile: {
     title: "Profile Screen",

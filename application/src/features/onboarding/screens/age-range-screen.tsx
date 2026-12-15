@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
 import { ChoiceRow } from "@/features/onboarding/components/choice-row";
@@ -5,7 +6,9 @@ import { OnboardingQuestionLayout } from "@/features/onboarding/components/onboa
 import { AGE_RANGES } from "@/features/onboarding/models/age-range";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/knowledge-level");
+}
 
 export function AgeRangeScreen() {
   const { t } = useTranslation();
