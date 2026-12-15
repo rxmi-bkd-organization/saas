@@ -3,7 +3,7 @@ import { ChoiceRow } from '../../ui/choice-row/choice-row';
 import { OnboardingPage } from '../../ui/onboarding-page/onboarding-page';
 
 /** Age ranges the User can pick from, youngest first. */
-const AGE_RANGES: readonly string[] = ['15–25', '25–35', '35–45', '45+'];
+const AGE_RANGES: readonly string[] = ['15–24', '25–34', '35–44', '45+'];
 
 /**
  * Age range screen: an onboarding screen, shown after Gender.
