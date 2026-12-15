@@ -3,7 +3,6 @@ import { AgeRange } from '../../screens/age-range/age-range';
 import { Commitment } from '../../screens/commitment/commitment';
 import { DailyGoal } from '../../screens/daily-goal/daily-goal';
 import { FirstName } from '../../screens/first-name/first-name';
-import { FirstTopic } from '../../screens/first-topic/first-topic';
 import { Gender } from '../../screens/gender/gender';
 import { GoalMotivation } from '../../screens/goal-motivation/goal-motivation';
 import { Interests } from '../../screens/interests/interests';
@@ -22,7 +21,6 @@ import { Welcome } from '../../screens/welcome/welcome';
     Commitment,
     DailyGoal,
     FirstName,
-    FirstTopic,
     Gender,
     GoalMotivation,
     Interests,

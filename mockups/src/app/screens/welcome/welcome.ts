@@ -4,7 +4,7 @@ import { Ornament } from '../../ui/ornament/ornament';
 
 /**
  * Welcome screen: the first onboarding screen, shown after the splash.
- * The logo on a faint rosette, a title and a tagline, a gold "Get started" button
+ * The logo on a faint rosette and a title, a gold "Get started" button
  * and a link to Sign in for Users who already have an account.
  */
 @Component({
