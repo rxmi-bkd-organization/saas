@@ -33,6 +33,14 @@ export const en = {
         "ottoman-empire": "The Ottoman Empire",
       },
     },
+    gender: {
+      title: "Are you a man or a woman?",
+      subtitle: "So we can speak to you the right way.",
+      options: {
+        man: "A man",
+        woman: "A woman",
+      },
+    },
   },
   profile: {
     title: "Profile Screen",

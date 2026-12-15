@@ -1,10 +1,13 @@
 import { create } from "zustand";
 
+import type { Gender } from "./models/gender";
 import type { TopicId } from "./models/topic";
 
 type OnboardingState = {
   interests: TopicId[];
   toggleInterest: (topicId: TopicId) => void;
+  gender: Gender | null;
+  setGender: (gender: Gender) => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()((set, get) => {
@@ -20,9 +23,16 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     setInterests(nextInterests);
   }
 
+  function setGender(gender: Gender) {
+    const update: Partial<OnboardingState> = { gender };
+    set(update);
+  }
+
   const initialState: OnboardingState = {
     interests: [],
     toggleInterest,
+    gender: null,
+    setGender,
   };
 
   return initialState;

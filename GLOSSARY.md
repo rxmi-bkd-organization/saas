@@ -35,3 +35,7 @@ _Avoid_: Subject, category
 **Interest**:
 A Topic the User picked during onboarding as one they want to learn about.
 _Avoid_: Preference
+
+**Gender**:
+Whether the User is a man or a woman, picked during onboarding so the app addresses them the right way.
+_Avoid_: Sex
