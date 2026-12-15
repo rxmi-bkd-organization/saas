@@ -1,8 +1,8 @@
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { ChoiceRow } from "@/features/onboarding/components/choice-row";
 import { Bars } from "@/features/onboarding/components/bars";
+import { ChoiceRow } from "@/features/onboarding/components/choice-row";
 import { OnboardingQuestionLayout } from "@/features/onboarding/components/onboarding-question-layout";
 import { KNOWLEDGE_LEVELS, type KnowledgeLevel } from "@/features/onboarding/models/knowledge-level";
 import { useOnboardingStore } from "@/features/onboarding/onboarding-store";
