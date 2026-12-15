@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 import type { AgeRange } from "./models/age-range";
 import type { Gender } from "./models/gender";
+import type { KnowledgeLevel } from "./models/knowledge-level";
 import type { TopicId } from "./models/topic";
 
 type OnboardingState = {
@@ -11,6 +12,8 @@ type OnboardingState = {
   setGender: (gender: Gender) => void;
   ageRange: AgeRange | null;
   setAgeRange: (ageRange: AgeRange) => void;
+  knowledgeLevel: KnowledgeLevel | null;
+  setKnowledgeLevel: (knowledgeLevel: KnowledgeLevel) => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()((set, get) => {
@@ -36,6 +39,11 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     set(update);
   }
 
+  function setKnowledgeLevel(knowledgeLevel: KnowledgeLevel) {
+    const update: Partial<OnboardingState> = { knowledgeLevel };
+    set(update);
+  }
+
   const initialState: OnboardingState = {
     interests: [],
     toggleInterest,
@@ -43,6 +51,8 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     setGender,
     ageRange: null,
     setAgeRange,
+    knowledgeLevel: null,
+    setKnowledgeLevel,
   };
 
   return initialState;
