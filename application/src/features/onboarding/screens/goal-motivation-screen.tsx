@@ -12,7 +12,9 @@ const PERIODS = Object.keys(PERIOD_DAYS) as (keyof typeof PERIOD_DAYS)[];
 
 const MINUTES_PER_HOUR = 60;
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/onboarding-sign-up");
+}
 
 type GoalTime = { hours: number; minutes: number };
 
