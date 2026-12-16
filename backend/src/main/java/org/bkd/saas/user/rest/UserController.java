@@ -26,7 +26,7 @@ public class UserController {
     return ResponseEntity.ok(userService.readUser(userId));
   }
 
-  @PostMapping(CREATE_USER_ENDPOINT)
+  @PostMapping({CREATE_USER_ENDPOINT, MOBILE_CREATE_USER_ENDPOINT})
   public ResponseEntity<UserDto> createUser(@Valid @RequestBody CreateUserRequest request) {
     UserDto user = userService.createUser(request.email(), request.password(), true);
     return ResponseEntity.status(HttpStatus.CREATED).body(user);

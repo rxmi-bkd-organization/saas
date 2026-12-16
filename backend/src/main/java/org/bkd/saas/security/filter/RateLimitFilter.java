@@ -8,6 +8,7 @@ import static org.bkd.saas.security.rest.Routes.RESET_PASSWORD_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_ACTIVATION_EMAIL_ENDPOINT;
 import static org.bkd.saas.security.rest.Routes.SEND_FORGOTTEN_PASSWORD_EMAIL_ENDPOINT;
 import static org.bkd.saas.user.rest.Routes.CREATE_USER_ENDPOINT;
+import static org.bkd.saas.user.rest.Routes.MOBILE_CREATE_USER_ENDPOINT;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -39,6 +40,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
                                                                                 SEND_ACTIVATION_EMAIL_ENDPOINT,
                                                                                 RateLimitPolicyEnum.SEND_EMAIL_BY_IP,
                                                                                 CREATE_USER_ENDPOINT,
+                                                                                RateLimitPolicyEnum.SIGNUP_BY_IP,
+                                                                                MOBILE_CREATE_USER_ENDPOINT,
                                                                                 RateLimitPolicyEnum.SIGNUP_BY_IP,
                                                                                 RESET_PASSWORD_ENDPOINT,
                                                                                 RateLimitPolicyEnum.TOKEN_SUBMISSION_BY_IP,
