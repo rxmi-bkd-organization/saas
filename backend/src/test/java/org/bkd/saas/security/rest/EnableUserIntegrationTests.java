@@ -14,6 +14,7 @@ import org.bkd.saas.security.rest.request.LoginRequest;
 import org.bkd.saas.security.service.ActivationTokenService;
 import org.bkd.saas.security.service.PasswordResetTokenService;
 import org.bkd.saas.shared.dto.ErrorDto;
+import org.bkd.saas.user.db.AppUserEntity;
 import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.dto.UserDto;
 import org.bkd.saas.user.exception.UserAlreadyEnabledException;
@@ -47,6 +48,13 @@ class EnableUserIntegrationTests extends AbstractIntegrationTest {
   void beforeEach() {
     CreateUserRequest request = new CreateUserRequest(EMAIL, PASSWORD);
     userId = userClient.createUserOk(request).getBody().id();
+    disableUser();
+  }
+
+  private void disableUser() {
+    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
+    user.setEnabled(false);
+    userRepository.save(user);
   }
 
   @AfterEach

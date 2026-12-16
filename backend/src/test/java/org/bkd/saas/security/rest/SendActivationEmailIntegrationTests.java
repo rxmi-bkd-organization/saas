@@ -52,12 +52,19 @@ class SendActivationEmailIntegrationTests extends AbstractIntegrationTest {
   void beforeEach() {
     CreateUserRequest request = new CreateUserRequest(EMAIL, PASSWORD);
     userClient.createUserOk(request);
+    disableUser();
     clearInvocations(notificationService);
   }
 
   @AfterEach
   void afterEach() {
     userRepository.deleteAll();
+  }
+
+  private void disableUser() {
+    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
+    user.setEnabled(false);
+    userRepository.save(user);
   }
 
   private void enableUser() {

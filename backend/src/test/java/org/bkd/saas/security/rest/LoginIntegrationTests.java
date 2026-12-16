@@ -47,6 +47,12 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
     userRepository.save(user);
   }
 
+  private void disableUser() {
+    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
+    user.setEnabled(false);
+    userRepository.save(user);
+  }
+
   @Test
   void shouldReturnUser_whenCredentialsAreValid() {
     enableUser();
@@ -80,6 +86,7 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn403_whenUserIsDisabled() {
+    disableUser();
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
     assertKo(response, HttpStatus.FORBIDDEN, LOGIN_ENDPOINT, DisabledUserException.ERROR_MSG + EMAIL);
