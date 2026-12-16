@@ -92,6 +92,17 @@ export const en = {
       email: { label: "Email", placeholder: "you@example.com", invalid: "Enter a valid email" },
       password: { label: "Password", placeholder: "At least 8 characters", tooShort: "Use at least 8 characters" },
     },
+    commitment: {
+      title: "Make a commitment",
+      subtitle: "Small steps every day lead to great knowledge.",
+      pledge: "I, {{firstName}}, commit to learning {{minutes}} minutes a day for the next {{days}} days.",
+      submit: "I commit",
+      errors: {
+        emailAlreadyUsed: "This email already has an account.\nGo back to change it.",
+        network: "Can't reach the server. Check your connection and try again.",
+        other: "Something went wrong. Try again.",
+      },
+    },
   },
   profile: {
     title: "Profile Screen",

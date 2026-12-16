@@ -98,6 +98,17 @@ export const fr: typeof en = {
         tooShort: "Utilisez au moins 8 caractères",
       },
     },
+    commitment: {
+      title: "Prenez un engagement",
+      subtitle: "De petits pas chaque jour mènent à un grand savoir.",
+      pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour pendant {{days}} jours.",
+      submit: "Je m'engage",
+      errors: {
+        emailAlreadyUsed: "Cet e-mail a déjà un compte.\nRevenez en arrière pour le modifier.",
+        network: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+        other: "Une erreur est survenue. Réessayez.",
+      },
+    },
   },
   profile: {
     title: "Écran de profil",
