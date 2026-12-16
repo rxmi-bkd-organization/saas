@@ -20,6 +20,13 @@ type OnboardingState = {
   setDailyGoal: (dailyGoal: DailyGoal) => void;
   reminder: Reminder | null;
   setReminder: (reminder: Reminder) => void;
+  firstName: string;
+  setFirstName: (firstName: string) => void;
+  email: string;
+  setEmail: (email: string) => void;
+  // Kept only until the commitment screen sends the sign up request.
+  password: string;
+  setPassword: (password: string) => void;
 };
 
 export const useOnboardingStore = create<OnboardingState>()((set, get) => {
@@ -60,6 +67,21 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     set(update);
   }
 
+  function setFirstName(firstName: string) {
+    const update: Partial<OnboardingState> = { firstName };
+    set(update);
+  }
+
+  function setEmail(email: string) {
+    const update: Partial<OnboardingState> = { email };
+    set(update);
+  }
+
+  function setPassword(password: string) {
+    const update: Partial<OnboardingState> = { password };
+    set(update);
+  }
+
   const initialState: OnboardingState = {
     interests: [],
     toggleInterest,
@@ -73,6 +95,12 @@ export const useOnboardingStore = create<OnboardingState>()((set, get) => {
     setDailyGoal,
     reminder: null,
     setReminder,
+    firstName: "",
+    setFirstName,
+    email: "",
+    setEmail,
+    password: "",
+    setPassword,
   };
 
   return initialState;

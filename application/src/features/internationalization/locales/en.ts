@@ -84,6 +84,14 @@ export const en = {
       hours: "{{hours}} h",
       hoursAndMinutes: "{{hours}} h {{minutes}} min",
     },
+    onboardingSignUp: {
+      title: "Create your account",
+      subtitle: "So I can call you by your name and save your progress.",
+      submit: "Create account",
+      firstName: { label: "First name", placeholder: "Your first name", required: "Enter your first name" },
+      email: { label: "Email", placeholder: "you@example.com", invalid: "Enter a valid email" },
+      password: { label: "Password", placeholder: "At least 8 characters", tooShort: "Use at least 8 characters" },
+    },
   },
   profile: {
     title: "Profile Screen",

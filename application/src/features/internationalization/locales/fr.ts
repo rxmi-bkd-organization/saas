@@ -86,6 +86,18 @@ export const fr: typeof en = {
       hours: "{{hours}} h",
       hoursAndMinutes: "{{hours}} h {{minutes}} min",
     },
+    onboardingSignUp: {
+      title: "Créez votre compte",
+      subtitle: "Pour que je vous appelle par votre prénom et que vos progrès soient sauvegardés.",
+      submit: "Créer le compte",
+      firstName: { label: "Prénom", placeholder: "Votre prénom", required: "Saisissez votre prénom" },
+      email: { label: "E-mail", placeholder: "vous@exemple.com", invalid: "Saisissez un e-mail valide" },
+      password: {
+        label: "Mot de passe",
+        placeholder: "Au moins 8 caractères",
+        tooShort: "Utilisez au moins 8 caractères",
+      },
+    },
   },
   profile: {
     title: "Écran de profil",
