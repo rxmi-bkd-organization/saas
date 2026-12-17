@@ -86,7 +86,7 @@ export const en = {
     },
     commitment: {
       title: "Make a commitment",
-      pledge: "I, {{firstName}}, commit to learning {{minutes}} minutes a day.",
+      pledge: "I, {{firstName}}, commit to spending {{minutes}} minutes a day learning.",
       submit: "I commit",
       errors: {
         emailAlreadyUsed: "This email already has an account.\nGo back to change it.",
