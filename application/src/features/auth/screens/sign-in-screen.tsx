@@ -5,26 +5,26 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useAuthStore } from "@/features/auth/auth-store";
 import { LanguagePicker } from "@/features/internationalization/components/language-picker";
 
-export function LoginScreen() {
+export function SignInScreen() {
   const { t } = useTranslation();
-  const login = useAuthStore((state) => state.login);
+  const signIn = useAuthStore((state) => state.signIn);
 
   async function submit() {
     try {
-      await login("admin@example.com", "admin1234");
+      await signIn("admin@example.com", "admin1234");
     } catch (error) {
-      console.error("login failed", error);
+      console.error("sign in failed", error);
     }
   }
 
   return (
     <View style={styles.container}>
-      <Text>{t("auth.login.title")}</Text>
+      <Text>{t("auth.signIn.title")}</Text>
       <Pressable onPress={submit}>
-        <Text>{t("auth.login.submit")}</Text>
+        <Text>{t("auth.signIn.submit")}</Text>
       </Pressable>
       <Link href={"/forgot-password"}>
-        <Text>{t("auth.login.forgotPassword")}</Text>
+        <Text>{t("auth.signIn.forgotPassword")}</Text>
       </Link>
       <LanguagePicker />
     </View>

@@ -17,15 +17,19 @@ The Expo application, which keeps a User logged in by presenting an Access Token
 _Avoid_: Mobile app, native app
 
 **Session**:
-The server-side login state of a User on the Web Client.
-_Avoid_: Cookie, login
+The server-side sign-in state of a User on the Web Client.
+_Avoid_: Cookie
+
+**Sign In**:
+The act of a User presenting an email and password to be recognised by the platform. On the Mobile Client it returns an Access Token; on the Web Client it starts a Session. Signing up creates the account, signing out ends the Session or discards the Access Token.
+_Avoid_: Log in, login, authenticate, connect
 
 **Access Token**:
-The short-lived credential issued to a Mobile Client at login to prove which User is calling and with which Role. When it expires, the User logs in again.
+The short-lived credential issued to a Mobile Client at Sign In to prove which User is calling and with which Role. When it expires, the User signs in again.
 _Avoid_: JWT, bearer, auth token
 
 **Password Reset**:
-The flow where a User who cannot log in asks for an email link and sets a new password on the Web Client. The Mobile Client only requests the email.
+The flow where a User who cannot sign in asks for an email link and sets a new password on the Web Client. The Mobile Client only requests the email.
 _Avoid_: Forgot password flow
 
 **Topic**:

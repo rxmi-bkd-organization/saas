@@ -5,7 +5,7 @@ export const fr: typeof en = {
     back: "Retour",
   },
   auth: {
-    login: {
+    signIn: {
       title: "Écran de connexion",
       submit: "Se connecter",
       forgotPassword: "Mot de passe oublié",
@@ -104,6 +104,6 @@ export const fr: typeof en = {
   profile: {
     title: "Écran de profil",
     email: "E-mail : {{email}}",
-    logout: "Se déconnecter",
+    signOut: "Se déconnecter",
   },
 };

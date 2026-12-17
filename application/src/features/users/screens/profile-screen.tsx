@@ -6,14 +6,14 @@ import { useAuthStore } from "@/features/auth/auth-store";
 export function ProfileScreen() {
   const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
+  const signOut = useAuthStore((state) => state.signOut);
 
   return (
     <View style={styles.container}>
       <Text>{t("profile.title")}</Text>
       <Text>{t("profile.email", { email: user?.email })}</Text>
-      <Pressable onPress={logout}>
-        <Text>{t("profile.logout")}</Text>
+      <Pressable onPress={signOut}>
+        <Text>{t("profile.signOut")}</Text>
       </Pressable>
     </View>
   );

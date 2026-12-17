@@ -41,7 +41,7 @@ function AlreadyHaveAnAccount() {
   return (
     <Text style={styles.alreadyHaveAnAccount}>
       {t("onboarding.welcome.alreadyHaveAccount")}{" "}
-      <Link href={"/login"} style={styles.signIn}>
+      <Link href={"/sign-in"} style={styles.signIn}>
         {t("onboarding.welcome.signIn")}
       </Link>
     </Text>

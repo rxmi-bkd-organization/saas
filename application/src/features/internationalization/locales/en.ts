@@ -3,9 +3,9 @@ export const en = {
     back: "Back",
   },
   auth: {
-    login: {
-      title: "Log in Screen",
-      submit: "Log in",
+    signIn: {
+      title: "Sign in Screen",
+      submit: "Sign in",
       forgotPassword: "Forgot password",
     },
     forgotPassword: {
@@ -98,6 +98,6 @@ export const en = {
   profile: {
     title: "Profile Screen",
     email: "E-mail: {{email}}",
-    logout: "Log out",
+    signOut: "Sign out",
   },
 };

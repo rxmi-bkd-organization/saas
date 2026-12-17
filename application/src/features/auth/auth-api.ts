@@ -7,7 +7,7 @@ import type { Credentials } from "./models/credentials";
 import type { ForgotPasswordRequest } from "./models/forgot-password-request";
 import type { SignUpRequest } from "./models/sign-up-request";
 
-export function login(email: string, password: string): Promise<AxiosResponse<AccessToken>> {
+export function signIn(email: string, password: string): Promise<AxiosResponse<AccessToken>> {
   const credentials: Credentials = { email, password };
   return backend.post<AccessToken>("/api/v1/public/mobile/security/login", credentials);
 }

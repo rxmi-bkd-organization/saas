@@ -5,7 +5,7 @@ import { fetchCurrentUser } from "@/features/users/users-api";
 import { ApiError } from "@/shared/api/errors/api-error";
 import { deleteAccessToken, readAccessToken, saveAccessToken } from "@/shared/storage/token-storage";
 
-import { login as login_ } from "./auth-api";
+import { signIn as signIn_ } from "./auth-api";
 
 type AuthState = {
   /** True until the startup check of the stored Access Token has finished. */
@@ -13,8 +13,8 @@ type AuthState = {
   user: User | null;
   /** Checks the stored Access Token at startup. */
   restore: () => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
+  signIn: (email: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
 };
 
 export const useAuthStore = create<AuthState>()((set) => {
@@ -28,7 +28,7 @@ export const useAuthStore = create<AuthState>()((set) => {
     set(noSession);
   }
 
-  async function logout() {
+  async function signOut() {
     clearSession();
     await deleteAccessToken();
   }
@@ -46,7 +46,7 @@ export const useAuthStore = create<AuthState>()((set) => {
       setSession(response.data);
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
-        await logout();
+        await signOut();
         return;
       }
       // Keep the stored token: the server may simply be unreachable.
@@ -54,9 +54,9 @@ export const useAuthStore = create<AuthState>()((set) => {
     }
   }
 
-  async function login(email: string, password: string) {
-    const loginResponse = await login_(email, password);
-    await saveAccessToken(loginResponse.data.accessToken);
+  async function signIn(email: string, password: string) {
+    const signInResponse = await signIn_(email, password);
+    await saveAccessToken(signInResponse.data.accessToken);
     try {
       const userResponse = await fetchCurrentUser();
       setSession(userResponse.data);
@@ -70,8 +70,8 @@ export const useAuthStore = create<AuthState>()((set) => {
     isAuthenticated: false,
     user: null,
     restore,
-    login,
-    logout,
+    signIn,
+    signOut,
   };
 
   return initialState;
