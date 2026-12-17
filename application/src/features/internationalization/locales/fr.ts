@@ -59,7 +59,7 @@ export const fr: typeof en = {
       },
     },
     dailyGoal: {
-      title: "Combien de temps par jour ?",
+      title: "Quel est ton objectif quotidien ?",
       minutesADay: "{{minutes}} minutes par jour",
       names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
     },

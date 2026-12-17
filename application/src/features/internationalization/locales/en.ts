@@ -57,7 +57,7 @@ export const en = {
       },
     },
     dailyGoal: {
-      title: "How much time a day?",
+      title: "What is your daily goal?",
       minutesADay: "{{minutes}} minutes a day",
       names: { 5: "Casual", 10: "Regular", 15: "Serious", 20: "Intense" },
     },

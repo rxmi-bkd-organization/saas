@@ -60,7 +60,7 @@ The screens are split into two galleries, each its own lazy-loaded route in `src
   - `age-range`: "What's your age range?", one row per range (15–24, 25–34, 35–44, 45+)
   - `social-proof-reviews`: "You're in good company" with how many learners use the app, a card with the average rating and five gold stars, and two learners' reviews in cream cards
   - `knowledge-level`: "How would you rate your knowledge of the history of Islam?", one row per level (Beginner, Intermediate, Advanced) with a line saying what it means and gold bars filled by level
-  - `daily-goal`: "How much time a day?", one row per goal (5, 10, 15, 20 minutes), the goal's name (Casual to Intense) under it
+  - `daily-goal`: "What is your daily goal?", one row per goal (5, 10, 15, 20 minutes), the goal's name (Casual to Intense) under it
   - `reminder`: "When should I remind you?", one row per moment of the day (morning, lunchtime, evening) with a sun or moon icon and its time, and a "Don't remind me" link
   - `goal-motivation`: "10 minutes a day adds up", following the daily goal: a cream card with the time spent and steps done in a week, a month and a year
   - `first-name`: the sign up of the onboarding: "Create your account", "So I can call you by your name and save your progress.", then first name, email and password fields, all empty, and a "Create account" button
