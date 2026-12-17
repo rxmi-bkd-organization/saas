@@ -92,7 +92,7 @@ export const fr: typeof en = {
     },
     commitment: {
       title: "Engage-toi",
-      pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour pendant {{days}} jours.",
+      pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour.",
       submit: "Je m'engage",
       errors: {
         emailAlreadyUsed: "Cet e-mail a déjà un compte.\nReviens en arrière pour le modifier.",

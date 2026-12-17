@@ -66,7 +66,7 @@ The screens are split into two galleries, each its own lazy-loaded route in `src
   - `first-name`: the sign up of the onboarding: "Create your account", "So I can call you by your name and save your progress.", then first name, email and password fields, all empty, and a "Create account" button
   - `social-proof-results`: "Learners like you keep going": a cream card with the share of learners with a daily goal still learning a month later, bars comparing it with learners without one, and a learner's review
   - `plan-ready`: "Your plan is ready, Alex!", with the first name: a cream card summing up the answers (level, daily goal, reminder)
-  - `commitment`: "Make a commitment": a cream card with the pledge ("I, Alex, commit to learning 10 minutes a day for the next 7 days.") and a gold "I commit" button in place of "Continue"
+  - `commitment`: "Make a commitment": a cream card with the pledge ("I, Alex, commit to learning 10 minutes a day.") and a gold "I commit" button in place of "Continue"
 - `splash`: logo on deep green, shown while the app starts
 - `sign-in`: email and password, a "Forgot password?" link and a link to Sign up
 - `sign-up`: name, email, password with a strength meter, password confirmation and terms

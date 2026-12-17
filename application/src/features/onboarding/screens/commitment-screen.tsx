@@ -11,8 +11,6 @@ import { NetworkError } from "@/shared/api/errors/network-error";
 import { Card } from "@/shared/components/card";
 import { fontSizes, fonts, lineHeights, palette } from "@/shared/theme";
 
-const COMMITMENT_DAYS = 7;
-
 const HTTP_CONFLICT = 409;
 
 type CommitmentError = "emailAlreadyUsed" | "network" | "other";
@@ -61,7 +59,7 @@ export function CommitmentScreen() {
     disabled: isSubmitting,
   };
 
-  const pledgeParams = { firstName, minutes: dailyGoal, days: COMMITMENT_DAYS };
+  const pledgeParams = { firstName, minutes: dailyGoal };
 
   return (
     <OnboardingQuestionLayout title={t("onboarding.commitment.title")} action={action}>
