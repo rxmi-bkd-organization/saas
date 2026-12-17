@@ -20,11 +20,11 @@ export const fr: typeof en = {
     welcome: {
       welcome: "Bienvenue",
       getStarted: "Commencer",
-      alreadyHaveAccount: "Vous avez déjà un compte ?",
+      alreadyHaveAccount: "Tu as déjà un compte ?",
       signIn: "Se connecter",
     },
     interests: {
-      title: "Qu'est-ce qui vous intéresse dans l'histoire de l'Islam ?",
+      title: "Qu'est-ce qui t'intéresse dans l'histoire de l'Islam ?",
       topics: {
         "prophet-life": "La vie du Prophète",
         companions: "Les Compagnons",
@@ -35,14 +35,14 @@ export const fr: typeof en = {
       },
     },
     gender: {
-      title: "Êtes-vous un homme ou une femme ?",
+      title: "Es-tu un homme ou une femme ?",
       options: {
         man: "Un homme",
         woman: "Une femme",
       },
     },
     ageRange: {
-      title: "Quelle est votre tranche d'âge ?",
+      title: "Quelle est ta tranche d'âge ?",
       options: {
         "15-24": "15–24",
         "25-34": "25–34",
@@ -51,7 +51,7 @@ export const fr: typeof en = {
       },
     },
     knowledgeLevel: {
-      title: "Comment évaluez-vous vos connaissances sur l'histoire de l'islam ?",
+      title: "Comment évalues-tu tes connaissances sur l'histoire de l'islam ?",
       options: {
         beginner: { name: "Débutant", description: "Je débute" },
         intermediate: { name: "Intermédiaire", description: "Je connais les grands événements" },
@@ -64,7 +64,7 @@ export const fr: typeof en = {
       names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
     },
     reminder: {
-      title: "Quand dois-je vous rappeler ?",
+      title: "Quand dois-je te rappeler ?",
       options: {
         morning: { name: "Le matin", time: "08:00" },
         lunchtime: { name: "À midi", time: "12:30" },
@@ -80,24 +80,24 @@ export const fr: typeof en = {
       hoursAndMinutes: "{{hours}} h {{minutes}} min",
     },
     onboardingSignUp: {
-      title: "Créez votre compte",
+      title: "Crée ton compte",
       submit: "Créer le compte",
-      firstName: { label: "Prénom", placeholder: "Votre prénom", required: "Saisissez votre prénom" },
-      email: { label: "E-mail", placeholder: "vous@exemple.com", invalid: "Saisissez un e-mail valide" },
+      firstName: { label: "Prénom", placeholder: "Ton prénom", required: "Saisis ton prénom" },
+      email: { label: "E-mail", placeholder: "toi@exemple.com", invalid: "Saisis un e-mail valide" },
       password: {
         label: "Mot de passe",
         placeholder: "Au moins 8 caractères",
-        tooShort: "Utilisez au moins 8 caractères",
+        tooShort: "Utilise au moins 8 caractères",
       },
     },
     commitment: {
-      title: "Prenez un engagement",
+      title: "Prends un engagement",
       pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour pendant {{days}} jours.",
       submit: "Je m'engage",
       errors: {
-        emailAlreadyUsed: "Cet e-mail a déjà un compte.\nRevenez en arrière pour le modifier.",
-        network: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
-        other: "Une erreur est survenue. Réessayez.",
+        emailAlreadyUsed: "Cet e-mail a déjà un compte.\nReviens en arrière pour le modifier.",
+        network: "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
+        other: "Une erreur est survenue. Réessaie.",
       },
     },
   },
