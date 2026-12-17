@@ -22,11 +22,7 @@ export function AgeRangeScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.ageRange.title")}
-      subtitle={t("onboarding.ageRange.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.ageRange.title")} action={action}>
       {AGE_RANGES.map((option) => (
         <ChoiceRow
           key={option}

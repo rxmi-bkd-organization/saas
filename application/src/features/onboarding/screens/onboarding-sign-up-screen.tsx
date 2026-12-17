@@ -70,11 +70,7 @@ export function OnboardingSignUpScreen() {
 
   return (
     <KeyboardAvoidingView behavior={behavior} style={styles.container}>
-      <OnboardingQuestionLayout
-        title={t("onboarding.onboardingSignUp.title")}
-        subtitle={t("onboarding.onboardingSignUp.subtitle")}
-        action={action}
-      >
+      <OnboardingQuestionLayout title={t("onboarding.onboardingSignUp.title")} action={action}>
         <Controller
           control={control}
           name="firstName"

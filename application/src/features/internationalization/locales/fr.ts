@@ -20,12 +20,11 @@ export const fr: typeof en = {
     welcome: {
       welcome: "Bienvenue",
       getStarted: "Commencer",
-      alreadyHaveAccount: "Vous avez déjà un compte ?",
+      alreadyHaveAccount: "Tu as déjà un compte ?",
       signIn: "Se connecter",
     },
     interests: {
-      title: "Qu'est-ce qui vous intéresse dans l'histoire de l'Islam ?",
-      subtitle: "Choisissez-en autant que vous voulez.",
+      title: "Qu'est-ce qui t'intéresse dans l'histoire de l'Islam ?",
       topics: {
         "prophet-life": "La vie du Prophète",
         companions: "Les Compagnons",
@@ -36,16 +35,14 @@ export const fr: typeof en = {
       },
     },
     gender: {
-      title: "Êtes-vous un homme ou une femme ?",
-      subtitle: "Pour que l'on s'adresse à vous comme il faut.",
+      title: "Es-tu un homme ou une femme ?",
       options: {
         man: "Un homme",
         woman: "Une femme",
       },
     },
     ageRange: {
-      title: "Quelle est votre tranche d'âge ?",
-      subtitle: "Choisissez-en une.",
+      title: "Quelle est ta tranche d'âge ?",
       options: {
         "15-24": "15–24",
         "25-34": "25–34",
@@ -54,8 +51,7 @@ export const fr: typeof en = {
       },
     },
     knowledgeLevel: {
-      title: "Comment évaluez-vous vos connaissances sur l'histoire de l'islam ?",
-      subtitle: "Choisissez-en un.",
+      title: "Comment évalues-tu tes connaissances sur l'histoire de l'islam ?",
       options: {
         beginner: { name: "Débutant", description: "Je débute" },
         intermediate: { name: "Intermédiaire", description: "Je connais les grands événements" },
@@ -63,14 +59,12 @@ export const fr: typeof en = {
       },
     },
     dailyGoal: {
-      title: "Combien de temps par jour ?",
-      subtitle: "Vous pouvez le changer à tout moment.",
+      title: "Quel est ton objectif quotidien ?",
       minutesADay: "{{minutes}} minutes par jour",
       names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
     },
     reminder: {
-      title: "Quand dois-je vous rappeler ?",
-      subtitle: "Une notification par jour, pour ne jamais manquer un jour.",
+      title: "À quelle heure veux-tu ton rappel quotidien ?",
       options: {
         morning: { name: "Le matin", time: "08:00" },
         lunchtime: { name: "À midi", time: "12:30" },
@@ -80,33 +74,30 @@ export const fr: typeof en = {
     },
     goalMotivation: {
       title: "{{minutes}} minutes par jour, ça s'accumule",
-      subtitle: "De petits pas, chaque jour : voici où ils vous mènent.",
       periods: { week: "En une semaine", month: "En un mois", year: "En un an" },
       minutes: "{{minutes}} min",
       hours: "{{hours}} h",
       hoursAndMinutes: "{{hours}} h {{minutes}} min",
     },
     onboardingSignUp: {
-      title: "Créez votre compte",
-      subtitle: "Pour que je vous appelle par votre prénom et que vos progrès soient sauvegardés.",
+      title: "Crée ton compte",
       submit: "Créer le compte",
-      firstName: { label: "Prénom", placeholder: "Votre prénom", required: "Saisissez votre prénom" },
-      email: { label: "E-mail", placeholder: "vous@exemple.com", invalid: "Saisissez un e-mail valide" },
+      firstName: { label: "Prénom", placeholder: "Ton prénom", required: "Saisis ton prénom" },
+      email: { label: "E-mail", placeholder: "toi@exemple.com", invalid: "Saisis un e-mail valide" },
       password: {
         label: "Mot de passe",
         placeholder: "Au moins 8 caractères",
-        tooShort: "Utilisez au moins 8 caractères",
+        tooShort: "Utilise au moins 8 caractères",
       },
     },
     commitment: {
-      title: "Prenez un engagement",
-      subtitle: "De petits pas chaque jour mènent à un grand savoir.",
-      pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour pendant {{days}} jours.",
+      title: "Engage-toi",
+      pledge: "Moi, {{firstName}}, je m'engage à consacrer {{minutes}} minutes par jour à mon apprentissage.",
       submit: "Je m'engage",
       errors: {
-        emailAlreadyUsed: "Cet e-mail a déjà un compte.\nRevenez en arrière pour le modifier.",
-        network: "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
-        other: "Une erreur est survenue. Réessayez.",
+        emailAlreadyUsed: "Cet e-mail a déjà un compte.\nReviens en arrière pour le modifier.",
+        network: "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
+        other: "Une erreur est survenue. Réessaie.",
       },
     },
   },

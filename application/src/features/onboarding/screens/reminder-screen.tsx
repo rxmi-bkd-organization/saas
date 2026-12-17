@@ -30,11 +30,7 @@ export function ReminderScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.reminder.title")}
-      subtitle={t("onboarding.reminder.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.reminder.title")} action={action}>
       {REMINDER_MOMENTS.map((option) => {
         const icon = <ReminderIcon moment={option} />;
 

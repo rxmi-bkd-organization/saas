@@ -68,11 +68,7 @@ export function GoalMotivationScreen() {
   const titleParams = { minutes: dailyGoal };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.goalMotivation.title", titleParams)}
-      subtitle={t("onboarding.goalMotivation.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.goalMotivation.title", titleParams)} action={action}>
       <LabelValueCard rows={rows} />
     </OnboardingQuestionLayout>
   );

@@ -22,11 +22,7 @@ export function DailyGoalScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.dailyGoal.title")}
-      subtitle={t("onboarding.dailyGoal.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.dailyGoal.title")} action={action}>
       {DAILY_GOALS.map((option) => (
         <ChoiceRow
           key={option}
