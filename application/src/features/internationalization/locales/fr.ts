@@ -91,7 +91,7 @@ export const fr: typeof en = {
       },
     },
     commitment: {
-      title: "Prends un engagement",
+      title: "Engage-toi",
       pledge: "Moi, {{firstName}}, je m'engage à apprendre {{minutes}} minutes par jour pendant {{days}} jours.",
       submit: "Je m'engage",
       errors: {
