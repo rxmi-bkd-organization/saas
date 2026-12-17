@@ -62,7 +62,7 @@ export const en = {
       names: { 5: "Casual", 10: "Regular", 15: "Serious", 20: "Intense" },
     },
     reminder: {
-      title: "When should I remind you?",
+      title: "What time would you like your daily reminder?",
       options: {
         morning: { name: "In the morning", time: "8:00 AM" },
         lunchtime: { name: "At lunchtime", time: "12:30 PM" },

@@ -64,7 +64,7 @@ export const fr: typeof en = {
       names: { 5: "Tranquille", 10: "Régulier", 15: "Sérieux", 20: "Intense" },
     },
     reminder: {
-      title: "Quand dois-je te rappeler ?",
+      title: "À quelle heure veux-tu ton rappel quotidien ?",
       options: {
         morning: { name: "Le matin", time: "08:00" },
         lunchtime: { name: "À midi", time: "12:30" },
