@@ -11,14 +11,19 @@ import { fontSizes, fontWeights, palette, radii, spacing, withOpacity } from "@/
 type TextInputProps = NativeTextInputProps & {
   label: string;
   error?: string;
+  // "dark" is for the deep green pages, "light" for the cream ones.
+  surface?: "dark" | "light";
 };
 
-export function TextInput({ label, error, style, ...props }: TextInputProps) {
-  const inputStyle = [styles.input, error ? styles.inputError : null, style];
+export function TextInput({ label, error, surface = "dark", style, ...props }: TextInputProps) {
+  const isLight = surface === "light";
+  const labelStyle = [styles.label, isLight ? styles.labelLight : null];
+  const inputStyle = [styles.input, isLight ? styles.inputLight : null, error ? styles.inputError : null, style];
+  const errorStyle = [styles.error, isLight ? styles.errorLight : null];
 
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
+      <Text style={labelStyle}>{label}</Text>
       <NativeTextInput
         placeholderTextColor={palette.inkMuted}
         selectionColor={palette.gold500}
@@ -26,7 +31,7 @@ export function TextInput({ label, error, style, ...props }: TextInputProps) {
         {...props}
         style={inputStyle}
       />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? <Text style={errorStyle}>{error}</Text> : null}
     </View>
   );
 }
@@ -41,6 +46,9 @@ const styles = StyleSheet.create({
     fontWeight: fontWeights.medium,
     color: withOpacity(palette.cream50, 0.85),
   },
+  labelLight: {
+    color: palette.ink,
+  },
   input: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
@@ -51,11 +59,18 @@ const styles = StyleSheet.create({
     fontSize: fontSizes.lg,
     color: palette.ink,
   },
+  inputLight: {
+    borderColor: palette.cream200,
+    backgroundColor: palette.white,
+  },
   inputError: {
     borderColor: palette.danger400,
   },
   error: {
     fontSize: fontSizes.sm,
     color: palette.danger300,
+  },
+  errorLight: {
+    color: palette.danger600,
   },
 });
