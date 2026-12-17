@@ -17,8 +17,6 @@ import org.bkd.saas.notification.service.NotificationService;
 import org.bkd.saas.security.rest.request.SendActivationEmailRequest;
 import org.bkd.saas.security.service.ActivationTokenService;
 import org.bkd.saas.shared.dto.ErrorDto;
-import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.exception.UserAlreadyEnabledException;
 import org.bkd.saas.user.exception.UserNotFoundException;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
@@ -40,9 +38,6 @@ class SendActivationEmailIntegrationTests extends AbstractIntegrationTest {
   private static final String TOKEN_PARAM = "/enable-account?token=";
 
   @Autowired
-  private UserRepository userRepository;
-
-  @Autowired
   private ActivationTokenService activationTokenService;
 
   @MockitoSpyBean
@@ -52,18 +47,13 @@ class SendActivationEmailIntegrationTests extends AbstractIntegrationTest {
   void beforeEach() {
     CreateUserRequest request = new CreateUserRequest(EMAIL, PASSWORD);
     userClient.createUserOk(request);
+    disableUser(EMAIL);
     clearInvocations(notificationService);
   }
 
   @AfterEach
   void afterEach() {
     userRepository.deleteAll();
-  }
-
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
   }
 
   private NotificationDto assertThatEmailWasSent() {
@@ -119,7 +109,7 @@ class SendActivationEmailIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn409AndSendNothing_whenUserIsAlreadyEnabled() {
-    enableUser();
+    enableUser(EMAIL);
     SendActivationEmailRequest request = new SendActivationEmailRequest(EMAIL);
     ResponseEntity<ErrorDto> response = securityClient.sendActivationEmailKo(request);
     assertKo(response,

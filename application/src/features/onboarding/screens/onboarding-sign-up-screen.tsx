@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { router } from "expo-router";
 import type { TFunction } from "i18next";
 import { useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -27,7 +28,9 @@ function createSignUpSchema(t: TFunction) {
 
 type SignUpForm = z.infer<ReturnType<typeof createSignUpSchema>>;
 
-function goToNextQuestion() {}
+function goToNextQuestion() {
+  router.push("/commitment");
+}
 
 export function OnboardingSignUpScreen() {
   const { t } = useTranslation();

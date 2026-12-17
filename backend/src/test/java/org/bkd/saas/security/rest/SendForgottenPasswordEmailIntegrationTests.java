@@ -18,7 +18,6 @@ import org.bkd.saas.security.rest.request.ForgotPasswordRequest;
 import org.bkd.saas.security.service.PasswordResetTokenService;
 import org.bkd.saas.shared.dto.ErrorDto;
 import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.exception.UserNotFoundException;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
@@ -39,9 +38,6 @@ class SendForgottenPasswordEmailIntegrationTests extends AbstractIntegrationTest
   private static final String TOKEN_PARAM = "/reset-password?token=";
 
   @Autowired
-  private UserRepository userRepository;
-
-  @Autowired
   private PasswordResetTokenService passwordResetTokenService;
 
   @MockitoSpyBean
@@ -51,19 +47,13 @@ class SendForgottenPasswordEmailIntegrationTests extends AbstractIntegrationTest
   void beforeEach() {
     CreateUserRequest request = new CreateUserRequest(EMAIL, PASSWORD);
     userClient.createUserOk(request);
-    enableUser();
+    enableUser(EMAIL);
     clearInvocations(notificationService);
   }
 
   @AfterEach
   void afterEach() {
     userRepository.deleteAll();
-  }
-
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
   }
 
   private NotificationDto captureSentEmail() {

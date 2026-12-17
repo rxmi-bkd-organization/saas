@@ -18,7 +18,7 @@ public final class UserAssertions {
     assertThat(response.getBody().id()).isNotNull();
     assertThat(response.getBody().email()).isEqualTo(expectedEmail);
     assertThat(response.getBody().role()).isEqualTo(RoleEnum.ROLE_USER);
-    assertThat(response.getBody().enabled()).isFalse();
+    assertThat(response.getBody().enabled()).isTrue();
     assertThat(response.getBody().createdAt()).isNotNull();
     return response.getBody();
   }

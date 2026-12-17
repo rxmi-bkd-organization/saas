@@ -8,15 +8,12 @@ import org.bkd.saas.AbstractIntegrationTest;
 import org.bkd.saas.security.exception.InvalidCredentialsException;
 import org.bkd.saas.security.rest.request.LoginRequest;
 import org.bkd.saas.shared.dto.ErrorDto;
-import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.dto.UserDto;
 import org.bkd.saas.user.exception.DisabledUserException;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -26,9 +23,6 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
   private static final String UNKNOWN_EMAIL = "unknown@example.com";
   private static final String PASSWORD = "password123";
   private static final String WRONG_PASSWORD = "wrong-password";
-
-  @Autowired
-  private UserRepository userRepository;
 
   @BeforeEach
   void beforeEach() {
@@ -41,15 +35,9 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
     userRepository.deleteAll();
   }
 
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
-  }
-
   @Test
   void shouldReturnUser_whenCredentialsAreValid() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<UserDto> response = securityClient.loginOk(request);
     assertLoginOk(response, EMAIL);
@@ -57,7 +45,7 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldNormalizeEmail_whenEmailHasCaseAndWhitespace() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(UNNORMALIZED_EMAIL, PASSWORD);
     ResponseEntity<UserDto> response = securityClient.loginOk(request);
     assertLoginOk(response, EMAIL);
@@ -65,7 +53,7 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn401_whenPasswordIsWrong() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, WRONG_PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
     assertKo(response, HttpStatus.UNAUTHORIZED, LOGIN_ENDPOINT, InvalidCredentialsException.ERROR_MSG);
@@ -80,6 +68,7 @@ class LoginIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn403_whenUserIsDisabled() {
+    disableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginKo(request);
     assertKo(response, HttpStatus.FORBIDDEN, LOGIN_ENDPOINT, DisabledUserException.ERROR_MSG + EMAIL);

@@ -36,7 +36,7 @@ public class AppUserEntity {
   private Instant createdAt = Instant.now();
 
   @Column(nullable = false, updatable = true, unique = false)
-  private boolean enabled = false;
+  private boolean enabled = true;
 
   public AppUserEntity(String email) {
     this.email = email;
