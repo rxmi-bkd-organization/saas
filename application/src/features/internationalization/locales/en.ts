@@ -4,9 +4,27 @@ export const en = {
   },
   auth: {
     signIn: {
-      title: "Sign in Screen",
+      title: "Welcome back",
+      subtitle: "Sign in to continue your journey",
+      email: {
+        label: "Email",
+        placeholder: "you@example.com",
+        invalid: "Enter a valid email address.",
+      },
+      password: {
+        label: "Password",
+        placeholder: "Your password",
+        required: "Enter your password.",
+      },
+      forgotPassword: "Forgot password?",
       submit: "Sign in",
-      forgotPassword: "Forgot password",
+      newHere: "New here?",
+      createAccount: "Create an account",
+      errors: {
+        invalidCredentials: "Incorrect email or password.",
+        network: "Can't reach the server. Check your connection.",
+        other: "Something went wrong. Try again.",
+      },
     },
     forgotPassword: {
       title: "Forgot Password Screen",

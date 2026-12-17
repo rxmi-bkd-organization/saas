@@ -6,9 +6,27 @@ export const fr: typeof en = {
   },
   auth: {
     signIn: {
-      title: "Écran de connexion",
+      title: "Bon retour",
+      subtitle: "Connectez-vous pour continuer votre voyage",
+      email: {
+        label: "E-mail",
+        placeholder: "vous@exemple.com",
+        invalid: "Saisissez une adresse e-mail valide.",
+      },
+      password: {
+        label: "Mot de passe",
+        placeholder: "Votre mot de passe",
+        required: "Saisissez votre mot de passe.",
+      },
+      forgotPassword: "Mot de passe oublié ?",
       submit: "Se connecter",
-      forgotPassword: "Mot de passe oublié",
+      newHere: "Nouveau ici ?",
+      createAccount: "Créer un compte",
+      errors: {
+        invalidCredentials: "E-mail ou mot de passe incorrect.",
+        network: "Impossible de joindre le serveur. Vérifiez votre connexion.",
+        other: "Une erreur s'est produite. Réessayez.",
+      },
     },
     forgotPassword: {
       title: "Écran de mot de passe oublié",

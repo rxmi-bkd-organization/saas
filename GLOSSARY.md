@@ -9,11 +9,11 @@ A person with an account on the platform, holding a Role.
 _Avoid_: Account, member
 
 **Web Client**:
-The browser frontend, which keeps a User logged in through a Session.
+The browser frontend, which keeps a User signed in through a Session.
 _Avoid_: Frontend app, website
 
 **Mobile Client**:
-The Expo application, which keeps a User logged in by presenting an Access Token on each request.
+The Expo application, which keeps a User signed in by presenting an Access Token on each request.
 _Avoid_: Mobile app, native app
 
 **Session**:
