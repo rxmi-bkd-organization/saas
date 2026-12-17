@@ -1,8 +1,11 @@
 package org.bkd.saas;
 
 import org.bkd.saas.security.rest.SecurityClient;
+import org.bkd.saas.user.db.AppUserEntity;
+import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.rest.UserClient;
 import org.junit.jupiter.api.BeforeEach;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
@@ -24,6 +27,9 @@ public abstract class AbstractIntegrationTest {
     return "http://localhost:" + port;
   }
 
+  @Autowired
+  protected UserRepository userRepository;
+
   protected RestClient restClient;
   protected UserClient userClient;
   protected SecurityClient securityClient;
@@ -35,5 +41,19 @@ public abstract class AbstractIntegrationTest {
 
     userClient = new UserClient(restClient);
     securityClient = new SecurityClient(restClient);
+  }
+
+  protected void enableUser(String email) {
+    setEnabled(email, true);
+  }
+
+  protected void disableUser(String email) {
+    setEnabled(email, false);
+  }
+
+  private void setEnabled(String email, boolean enabled) {
+    AppUserEntity user = userRepository.findByEmail(email).orElseThrow();
+    user.setEnabled(enabled);
+    userRepository.save(user);
   }
 }

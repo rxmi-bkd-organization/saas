@@ -9,14 +9,11 @@ import org.bkd.saas.security.dto.AccessTokenDto;
 import org.bkd.saas.security.exception.InvalidCredentialsException;
 import org.bkd.saas.security.rest.request.LoginRequest;
 import org.bkd.saas.shared.dto.ErrorDto;
-import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.exception.DisabledUserException;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -27,9 +24,6 @@ class LoginMobileIntegrationTests extends AbstractIntegrationTest {
   private static final String UNKNOWN_EMAIL = "unknown-mobile@example.com";
   private static final String PASSWORD = "password123";
   private static final String WRONG_PASSWORD = "wrong-password";
-
-  @Autowired
-  private UserRepository userRepository;
 
   @Value("${app.jwt.access-token.expiration}")
   private long expiration;
@@ -45,21 +39,9 @@ class LoginMobileIntegrationTests extends AbstractIntegrationTest {
     userRepository.deleteAll();
   }
 
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
-  }
-
-  private void disableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(false);
-    userRepository.save(user);
-  }
-
   @Test
   void shouldReturnAccessToken_whenCredentialsAreValid() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<AccessTokenDto> response = securityClient.loginMobileOk(request);
     assertLoginMobileOk(response, expiration);
@@ -67,7 +49,7 @@ class LoginMobileIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldNormalizeEmail_whenEmailHasCaseAndWhitespace() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(UNNORMALIZED_EMAIL, PASSWORD);
     ResponseEntity<AccessTokenDto> response = securityClient.loginMobileOk(request);
     assertLoginMobileOk(response, expiration);
@@ -75,7 +57,7 @@ class LoginMobileIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn401_whenPasswordIsWrong() {
-    enableUser();
+    enableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, WRONG_PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginMobileKo(request);
     assertKo(response, HttpStatus.UNAUTHORIZED, MOBILE_LOGIN_ENDPOINT, InvalidCredentialsException.ERROR_MSG);
@@ -90,7 +72,7 @@ class LoginMobileIntegrationTests extends AbstractIntegrationTest {
 
   @Test
   void shouldReturn403_whenUserIsDisabled() {
-    disableUser();
+    disableUser(EMAIL);
     LoginRequest request = new LoginRequest(EMAIL, PASSWORD);
     ResponseEntity<ErrorDto> response = securityClient.loginMobileKo(request);
     assertKo(response, HttpStatus.FORBIDDEN, MOBILE_LOGIN_ENDPOINT, DisabledUserException.ERROR_MSG + EMAIL);

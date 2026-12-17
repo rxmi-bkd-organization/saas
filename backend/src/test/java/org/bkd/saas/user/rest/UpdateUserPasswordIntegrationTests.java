@@ -14,8 +14,6 @@ import org.bkd.saas.AbstractIntegrationTest;
 import org.bkd.saas.security.exception.InvalidCredentialsException;
 import org.bkd.saas.security.rest.request.LoginRequest;
 import org.bkd.saas.shared.dto.ErrorDto;
-import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.dto.UserDto;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.bkd.saas.user.rest.request.UpdateUserPasswordRequest;
@@ -34,9 +32,6 @@ class UpdateUserPasswordIntegrationTests extends AbstractIntegrationTest {
   private static final String WRONG_PASSWORD = "wrong-password";
 
   @Autowired
-  private UserRepository userRepository;
-
-  @Autowired
   private PasswordEncoder passwordEncoder;
 
   private String sessionCookie;
@@ -45,19 +40,13 @@ class UpdateUserPasswordIntegrationTests extends AbstractIntegrationTest {
   void beforeEach() {
     CreateUserRequest createUserRequest = new CreateUserRequest(EMAIL, OLD_PASSWORD);
     userClient.createUserOk(createUserRequest);
-    enableUser();
+    enableUser(EMAIL);
     sessionCookie = login(OLD_PASSWORD);
   }
 
   @AfterEach
   void afterEach() {
     userRepository.deleteAll();
-  }
-
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
   }
 
   private String login(String password) {

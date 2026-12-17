@@ -17,8 +17,6 @@ import org.bkd.saas.security.rest.request.PasswordResetRequest;
 import org.bkd.saas.security.service.ActivationTokenService;
 import org.bkd.saas.security.service.PasswordResetTokenService;
 import org.bkd.saas.shared.dto.ErrorDto;
-import org.bkd.saas.user.db.AppUserEntity;
-import org.bkd.saas.user.db.UserRepository;
 import org.bkd.saas.user.dto.UserDto;
 import org.bkd.saas.user.rest.request.CreateUserRequest;
 import org.junit.jupiter.api.AfterEach;
@@ -36,9 +34,6 @@ class ResetPasswordIntegrationTests extends AbstractIntegrationTest {
   private static final String MALFORMED_JWT = "not-a-jwt";
 
   @Autowired
-  private UserRepository userRepository;
-
-  @Autowired
   private PasswordEncoder passwordEncoder;
 
   @Autowired
@@ -53,18 +48,12 @@ class ResetPasswordIntegrationTests extends AbstractIntegrationTest {
   void beforeEach() {
     CreateUserRequest request = new CreateUserRequest(EMAIL, OLD_PASSWORD);
     userId = userClient.createUserOk(request).getBody().id();
-    enableUser();
+    enableUser(EMAIL);
   }
 
   @AfterEach
   void afterEach() {
     userRepository.deleteAll();
-  }
-
-  private void enableUser() {
-    AppUserEntity user = userRepository.findByEmail(EMAIL).orElseThrow();
-    user.setEnabled(true);
-    userRepository.save(user);
   }
 
   private String createValidJwt() {
