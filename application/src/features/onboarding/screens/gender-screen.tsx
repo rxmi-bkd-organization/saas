@@ -23,11 +23,7 @@ export function GenderScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.gender.title")}
-      subtitle={t("onboarding.gender.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.gender.title")} action={action}>
       {GENDERS.map((option) => {
         const medallion = <GenderMedallion gender={option} />;
 

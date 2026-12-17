@@ -22,11 +22,7 @@ export function InterestsScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.interests.title")}
-      subtitle={t("onboarding.interests.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.interests.title")} action={action}>
       {TOPIC_IDS.map((topicId) => (
         <ChoiceRow
           key={topicId}

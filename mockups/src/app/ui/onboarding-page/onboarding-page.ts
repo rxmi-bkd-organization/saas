@@ -3,7 +3,7 @@ import { Ornament } from '../ornament/ornament';
 
 /**
  * Layout of an onboarding question screen, on the deep green gradient: faint rosettes, a back button,
- * the title in the serif and an optional subtitle, then the projected content, and a gold action
+ * the title in the serif, then the projected content, and a gold action
  * button pinned to the bottom. Wrap it in an iPhone frame with a light status bar and home indicator.
  */
 @Component({
@@ -17,7 +17,6 @@ import { Ornament } from '../ornament/ornament';
 })
 export class OnboardingPage {
   readonly title = input.required<string>();
-  readonly subtitle = input('');
   /** Label of the gold button at the bottom; empty to draw no button. */
   readonly action = input('Continue');
 }

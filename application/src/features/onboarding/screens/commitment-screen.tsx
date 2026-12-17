@@ -64,11 +64,7 @@ export function CommitmentScreen() {
   const pledgeParams = { firstName, minutes: dailyGoal, days: COMMITMENT_DAYS };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.commitment.title")}
-      subtitle={t("onboarding.commitment.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.commitment.title")} action={action}>
       <Card>
         <Text style={styles.pledge}>{t("onboarding.commitment.pledge", pledgeParams)}</Text>
       </Card>

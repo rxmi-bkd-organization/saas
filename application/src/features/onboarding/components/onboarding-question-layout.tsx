@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text } from "react-native";
 
 import { BackButton } from "@/shared/components/back-button";
 import { GoldButton } from "@/shared/components/gold-button";
-import { fontSizes, fonts, palette, spacing, withOpacity } from "@/shared/theme";
+import { fontSizes, fonts, palette, spacing } from "@/shared/theme";
 
 import { OnboardingLayout } from "./onboarding-layout";
 
@@ -15,12 +15,11 @@ type OnboardingQuestionAction = {
 
 type OnboardingQuestionLayoutProps = {
   title: string;
-  subtitle?: string;
   action: OnboardingQuestionAction;
   children: ReactNode;
 };
 
-export function OnboardingQuestionLayout({ title, subtitle, action, children }: OnboardingQuestionLayoutProps) {
+export function OnboardingQuestionLayout({ title, action, children }: OnboardingQuestionLayoutProps) {
   return (
     <OnboardingLayout>
       <BackButton />
@@ -28,7 +27,6 @@ export function OnboardingQuestionLayout({ title, subtitle, action, children }: 
       <Text accessibilityRole="header" style={styles.title}>
         {title}
       </Text>
-      {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
 
       <ScrollView style={styles.answers} contentContainerStyle={styles.answersContent}>
         {children}
@@ -45,11 +43,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.serif,
     fontSize: fontSizes["3xl"],
     color: palette.cream50,
-  },
-  subtitle: {
-    marginTop: spacing.xs,
-    fontSize: fontSizes.lg,
-    color: withOpacity(palette.cream50, 0.75),
   },
   answers: {
     marginTop: spacing.md,

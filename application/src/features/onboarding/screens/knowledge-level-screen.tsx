@@ -29,11 +29,7 @@ export function KnowledgeLevelScreen() {
   };
 
   return (
-    <OnboardingQuestionLayout
-      title={t("onboarding.knowledgeLevel.title")}
-      subtitle={t("onboarding.knowledgeLevel.subtitle")}
-      action={action}
-    >
+    <OnboardingQuestionLayout title={t("onboarding.knowledgeLevel.title")} action={action}>
       {KNOWLEDGE_LEVELS.map((option) => {
         const bars = <Bars filled={BARS[option]} />;
 
