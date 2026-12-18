@@ -1,4 +1,5 @@
 name: build
+run-name: "build: ${{ inputs.reason }}"
 
 on:
   workflow_dispatch:
