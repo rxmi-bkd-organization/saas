@@ -6,9 +6,16 @@
 	encode zstd gzip
 
 	root * /srv
-	@hashed path_regexp \.[0-9A-Za-z]{8,}\.(js|css)$
-	header @hashed Cache-Control "public, max-age=31536000, immutable"
-	header /index.html Cache-Control "no-cache"
-	try_files {path} /index.html
-	file_server
+
+	# Angular names built files <name>-<8-character hash>.js|css, so they never change and can be cached forever.
+	@hashed path_regexp -[0-9A-Z]{8}\.(js|css)$
+	@html path / /index.html
+
+	# route keeps this order: the SPA fallback rewrites to /index.html before the headers are matched.
+	route {
+		try_files {path} /index.html
+		header @hashed Cache-Control "public, max-age=31536000, immutable"
+		header @html Cache-Control "no-cache"
+		file_server
+	}
 }
