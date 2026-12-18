@@ -10,4 +10,4 @@ We used to run a self-managed Docker Compose stack: CI copied `compose.productio
 ## Consequences
 
 - Database tuning, healthchecks, domains and env vars now live in the Coolify UI rather than in git. `docs/deployment.md` is the only record of them.
-- The backend container's name is set by Coolify, so the frontend Caddy reads its upstream from `BACKEND_UPSTREAM` instead of the hard-coded `backend:8080`.
+- There is no compose service name to rely on, so the frontend Caddy reads its upstream from `BACKEND_UPSTREAM` (the backend's network alias set in Coolify) instead of the hard-coded `backend:8080`.
