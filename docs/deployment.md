@@ -1,88 +1,91 @@
 # Deployment setup for a new project
 
-This file lists the steps to deploy a new project forked from this boilerplate. It covers the secrets to create, the server to prepare, and the workflow and compose files to update so that running the `build and deploy` workflow builds your images and copies the compose files to the server. You then start the containers manually.
-Several projects can share one server: a single shared Caddy proxy (`proxy/`) owns ports 80 and 443 and handles HTTPS for every domain, while each project's stack publishes no port.
+This file lists the steps to deploy a new project forked from this boilerplate with [Coolify](https://coolify.io). The `build` workflow pushes the backend and frontend images to ghcr.io (see [workflows.md](workflows.md)). Coolify pulls them, runs them next to a Coolify-managed PostgreSQL database, and handles domains and HTTPS through its own proxy. For why it is set up this way, see [ADR 0001](adr/0001-deploy-with-coolify.md).
+
 Every step uses the same example: owner `acme` and project `acme-crm`. Replace them with your own GitHub owner and project name.
 
 Renaming `spring.application.name` and the `org.bkd.saas` Java package is optional and has no effect on deployment.
 
 ### Update files
 
-Do this first, so the first deploy already uses your own images and directory.
+Do this first, so the first build already pushes your own images.
 
   | File | Before | After |
   |---|---|---|
-  | `compose.production.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-backend:${IMAGE_TAG:-latest}` | `image: ghcr.io/acme/acme-crm-backend:${IMAGE_TAG:-latest}` |
-  | `compose.production.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-frontend:${IMAGE_TAG:-latest}` | `image: ghcr.io/acme/acme-crm-frontend:${IMAGE_TAG:-latest}` |
-  | `build-and-deploy.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-backend` | `image: ghcr.io/acme/acme-crm-backend` |
-  | `build-and-deploy.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-frontend` | `image: ghcr.io/acme/acme-crm-frontend` |
-  | `build-and-deploy.yml` | `target: /home/github-actions/saas` | `target: /home/github-actions/acme-crm` |
+  | `build.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-backend` | `image: ghcr.io/acme/acme-crm-backend` |
+  | `build.yml` | `image: ghcr.io/rxmi-bkd-organization/saas-frontend` | `image: ghcr.io/acme/acme-crm-frontend` |
 
-### Prepare the server
+Then run the `build` workflow once from `master`, so the images exist.
 
-Shared by all projects on the server, do it once.
+### Let Coolify pull the images
 
-- Install Docker Engine and the Compose plugin.
-- Create user and give it access to Docker.
-  ```bash
-  sudo useradd -m github-actions
-  sudo usermod -aG docker github-actions
+The ghcr.io packages are private by default. Either make them public (GitHub > your profile or org > Packages > package settings > Change visibility), or log Docker in to ghcr.io on the Coolify server, as the user Coolify runs Docker as (root by default), with a personal access token that has the `read:packages` scope:
+
+```bash
+sudo docker login ghcr.io
+```
+
+### Create the resources
+
+Create the three resources below on the same server and the same destination (the default `coolify` Docker network), so they can reach each other by container name or network alias. Keeping them in one Coolify project and environment is only for tidiness.
+
+#### PostgreSQL
+
+- Add a **PostgreSQL** database (version 17).
+- Set the user, password and database name, e.g. `saas` / a generated password / `saas`.
+- In **Custom PostgreSQL Configuration**, paste:
   ```
-- Append public key to `/home/github-actions/.ssh/authorized_keys`.
-- Open ports 80 and 443 in the server's firewall.
-- Start the shared proxy, once per server (see [Shared reverse proxy](#shared-reverse-proxy)).
-
-Per project:
-
-- Create the project directory `mkdir -p /home/github-actions/acme-crm`. Use a different directory name for each project, because Compose derives the project name, and so the volumes, from it.
-- Copy `.env.production` into it, next to where `compose.production.yml` will be placed by the deploy.
-- Create a DNS A record that maps the `DOMAIN` value to the server's public IP.
-- Add the project to the proxy (see [Shared reverse proxy](#shared-reverse-proxy)).
-- Make sure the server can pull `ghcr.io/acme/acme-crm-*`. The packages are private by default and only exist after the first build, so either run `docker login ghcr.io` as the deploy user, with a personal access token that has the `read:packages` scope, or make the packages public after the first build (GitHub > your profile or org > Packages > package settings > Change visibility).
-
-### Shared reverse proxy
-
-`compose.production.yml` publishes no port. The frontend joins the external Docker network `proxy` under the alias `APP_NAME`, and the shared proxy forwards each domain to that alias over plain HTTP. The proxy is the only container bound to ports 80 and 443, so any number of projects can run on the same server.
-
-- Copy the `proxy/` directory to the server (for example `/home/github-actions/proxy`) and start it once. It creates the `proxy` network.
-  ```bash
-  cd /home/github-actions/proxy
-  docker compose up -d
+  listen_addresses = '*'
+  max_connections = 100
+  shared_buffers = 512MB
+  work_mem = 4MB
+  maintenance_work_mem = 64MB
+  effective_cache_size = 1GB
+  effective_io_concurrency = 200
   ```
-- For each project, create `sites/<project>.caddy` in that directory, using `sites/example.caddy.example` as a model: the project's `DOMAIN` as site address and `reverse_proxy <APP_NAME>:80`. Then reload the proxy, which obtains the certificate automatically.
-  ```bash
-  docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile
-  ```
-- `APP_NAME` must be unique per project on the server, otherwise two frontends answer to the same name.
-- The frontend Caddy trusts the proxy's `X-Forwarded-For`, so the backend rate limiter still sees the real client IP.
+  These values assume a 2 GB memory limit: set it in the database's resource limits. Adjust the values if you choose a different limit.
+- Do not make it publicly available. Note its internal URL: the backend uses its host name.
 
-### Configure secrets
+#### Backend
 
-- Create `.env.production` from `.env.production.example` and fill in every value
-  - `APP_NAME`: unique name of the project on the server, e.g. `acme-crm`. It is the hostname the shared proxy uses to reach the frontend.
-  - `DOMAIN`: your domain, e.g. `crm.acme.com`. It must match the site address in the proxy's `sites/<project>.caddy`.
-  - `FRONTEND_BASE_URL`: `https://` followed by the same domain. It must use HTTPS because session cookies are `secure` and `same-site=strict`, so the app does not work over plain HTTP.
-  - `POSTGRES_DB` / `POSTGRES_USER` / `DB_URL`: keep them consistent because the database name in `DB_URL` must match `POSTGRES_DB`.
-  - `JWT_RESET_PASSWORD_TOKEN_SECRET` and `JWT_ACTIVATION_TOKEN_SECRET`: Generate each one with `openssl rand -base64 48`.
-  - `BREVO_API_KEY`: a Brevo API key (Brevo > SMTP & API > API Keys). Emails are sent from `no-reply@DOMAIN`, so that address (or the `DOMAIN` domain, with SPF/DKIM set up) must be verified as a sender in Brevo, otherwise Brevo rejects or spam-folders the emails.
-  - `JWT_RESET_PASSWORD_TOKEN_SECRET`, `JWT_ACTIVATION_TOKEN_SECRET` and `JWT_ACCESS_TOKEN_SECRET` (mobile access tokens): Generate each one with `openssl rand -base64 48`.
-  - `JWT_ACCESS_TOKEN_EXPIRATION`: lifetime in seconds of mobile access tokens (default `900`). There is no refresh token and no server-side revocation, so a token stays valid until it expires, even after a password change. Keep it short.
-  - `ADMIN_EMAIL` / `ADMIN_PASSWORD`: the admin user, created at every startup if it does not exist, and enabled if it does (password 8 to 64 characters). An existing admin keeps its current password, so changing `ADMIN_PASSWORD` later has no effect. Both are required: if either is missing or invalid, the backend still starts but logs `Admin user seeding failed` and creates no admin.
-- Generate an SSH key pair for deployments: `ssh-keygen -t ed25519 -f deploy_key -N ""`.
-- Add the GitHub repository secrets
-  - `SSH_HOST`
-  - `SSH_USER`
-  - `SSH_KEY`
-- Delete the local `deploy_key` once it is stored as a secret. `.env.production` is not committed, keep it out of git.
+- Add a **Docker Image** app: `ghcr.io/acme/acme-crm-backend`, tag `latest`.
+- Exposed port: `8080`. Give it no domain: only the frontend talks to it.
+- Network alias: set a fixed alias, e.g. `acme-crm-backend`. The frontend reaches the backend through it, so it must stay the same across redeploys. Make it unique among everything on the `coolify` network.
+- Environment variables: paste [`.env.production.example`](../.env.production.example) in the Developer view and fill in every value (see [Environment variables](#environment-variables)).
+- Healthcheck: path `/actuator/health/readiness`, port `8081`, start period 60 s. The management port is internal only.
+
+#### Frontend
+
+- Add a **Docker Image** app: `ghcr.io/acme/acme-crm-frontend`, tag `latest`.
+- Exposed port: `80`.
+- Domain: `https://crm.acme.com`. Coolify's proxy obtains the certificate. Create a DNS A record that maps the domain to the server's public IP first.
+- Environment variable: `BACKEND_UPSTREAM`, the backend's network alias and port, e.g. `acme-crm-backend:8080`. The frontend Caddy forwards `/api/*` there. Nothing checks it at startup: if it is missing, the site loads but every `/api` call fails with a 502.
+- After the first deploy, check that the name resolves and stays stable: open the frontend's terminal in Coolify and run `wget -S -O /dev/null http://acme-crm-backend:8080/`. Any HTTP status, even 401 or 404, shows the alias resolves. You can also run `docker network inspect coolify` on the server and look for the alias. Redeploy the backend once and check again.
+
+### Environment variables
+
+The backend reads these, from [`.env.production.example`](../.env.production.example):
+
+- `DOMAIN`: your domain, e.g. `crm.acme.com`. Emails are sent from `no-reply@DOMAIN`.
+- `FRONTEND_BASE_URL`: `https://` followed by the same domain. It must use HTTPS because session cookies are `secure` and `same-site=strict`, so the app does not work over plain HTTP.
+- `POSTGRES_USER` / `POSTGRES_PASSWORD` / `DB_URL`: the credentials of the Coolify database, and `jdbc:postgresql://<postgres-container>:5432/<database>` built from its internal URL.
+- `JWT_RESET_PASSWORD_TOKEN_SECRET`, `JWT_ACTIVATION_TOKEN_SECRET` and `JWT_ACCESS_TOKEN_SECRET` (mobile access tokens): generate each one with `openssl rand -base64 48`.
+- `JWT_ACCESS_TOKEN_EXPIRATION`: lifetime in seconds of mobile access tokens (default `900`). There is no refresh token and no server-side revocation, so a token stays valid until it expires, even after a password change. Keep it short.
+- `BREVO_API_KEY`: a Brevo API key (Brevo > SMTP & API > API Keys). The `no-reply@DOMAIN` address (or the `DOMAIN` domain, with SPF/DKIM set up) must be verified as a sender in Brevo, otherwise Brevo rejects or spam-folders the emails.
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD`: the admin user, created at every startup if it does not exist, and enabled if it does (password 8 to 64 characters). An existing admin keeps its current password, so changing `ADMIN_PASSWORD` later has no effect. Both are required: if either is missing or invalid, the backend still starts but logs `Admin user seeding failed` and creates no admin.
+
+Keep a filled-in copy out of git: `.env.production` is ignored.
+
+### Client IP behind the proxy
+
+Requests go Coolify proxy → frontend Caddy → backend. The frontend Caddy trusts `X-Forwarded-For` from private ranges, and the backend uses `server.forward-headers-strategy=native`, so the rate limiter sees the real client IP. This relies on Coolify's proxy overwriting, not appending to, the `X-Forwarded-For` it receives from the internet.
 
 ### First deploy and verification
 
-- Run the `build and deploy` workflow manually. It builds the images and copies the compose files and `scripts/deploy.sh`, but does not start anything.
-- On the server, make sure the shared proxy is running, then start the containers and check that the three containers are healthy
-  ```bash
-  cd /home/github-actions/acme-crm
-  ./scripts/deploy.sh
-  docker compose --env-file .env.production -f compose.production.yml ps
-  docker compose --env-file .env.production -f compose.production.yml logs --tail=100 backend
-  ```
-- Open `https://DOMAIN` and check that the page loads over HTTPS.
+- Deploy the database, then the backend, then the frontend.
+- Check that the backend is healthy and its logs show no error (Liquibase migrations, admin seeding).
+- Open `https://DOMAIN` and check that the page loads over HTTPS and that login works (it goes through `/api`).
+
+### Migrating from the SSH deploy
+
+Earlier versions copied files to the server over SSH. The pipeline no longer uses the `SSH_HOST`, `SSH_USER` and `SSH_KEY` repository secrets: delete them in GitHub (Settings > Secrets and variables > Actions).

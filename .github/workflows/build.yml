@@ -1,10 +1,11 @@
-name: build and deploy
+name: build
+run-name: "build: ${{ inputs.reason }}"
 
 on:
   workflow_dispatch:
     inputs:
       reason:
-        description: Why are you deploying manually ?
+        description: Why are you building manually ?
         required: true
         type: string
 
@@ -13,7 +14,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: deploy
+  group: build
   cancel-in-progress: false
 
 jobs:
@@ -63,18 +64,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.context }}
           cache-to: type=gha,mode=max,scope=${{ matrix.context }}
-
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_KEY }}
-          source: compose.production.yml,postgresql.conf,scripts/deploy.sh
-          target: /home/github-actions/saas

@@ -14,12 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  changes:
-    uses: ./.github/workflows/changes.yml
-
   backend:
-    needs: changes
-    if: needs.changes.outputs.backend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -36,8 +31,6 @@ jobs:
       - run: ./mvnw -B verify
 
   frontend:
-    needs: changes
-    if: needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
