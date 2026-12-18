@@ -25,7 +25,7 @@ format and lint ─┘
 
 ### Manual run
 
-Run it from the Actions tab (`build` > Run workflow). It asks for a required reason, so there is a record of why it ran.
+Run it from the Actions tab (`build` > Run workflow). It asks for a required reason, which becomes the run name (`build: <reason>`) in the Actions run list, so there is a record of why each run happened.
 
 `build` only runs when the selected ref is `master`. Starting it from another branch runs the tests and lint, then skips the build, so a branch can never publish images by accident.
 
