@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       reason:
-        description: Why are you deploying manually ?
+        description: Why are you building manually ?
         required: true
         type: string
 

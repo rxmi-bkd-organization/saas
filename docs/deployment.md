@@ -19,15 +19,15 @@ Then run the `build` workflow once from `master`, so the images exist.
 
 ### Let Coolify pull the images
 
-The ghcr.io packages are private by default. Either make them public (GitHub > your profile or org > Packages > package settings > Change visibility), or log the Coolify server in to ghcr.io with a personal access token that has the `read:packages` scope:
+The ghcr.io packages are private by default. Either make them public (GitHub > your profile or org > Packages > package settings > Change visibility), or log Docker in to ghcr.io on the Coolify server, as the user Coolify runs Docker as (root by default), with a personal access token that has the `read:packages` scope:
 
 ```bash
-docker login ghcr.io
+sudo docker login ghcr.io
 ```
 
 ### Create the resources
 
-Create the three resources below in the same Coolify project and environment, on the same server, so they share a Docker network and reach each other by container name.
+Create the three resources below on the same server and the same destination (the default `coolify` Docker network), so they can reach each other by container name or network alias. Keeping them in one Coolify project and environment is only for tidiness.
 
 #### PostgreSQL
 
@@ -43,13 +43,14 @@ Create the three resources below in the same Coolify project and environment, on
   effective_cache_size = 1GB
   effective_io_concurrency = 200
   ```
-  These values assume a 2 GB memory limit on the database container. Adjust them if you give it a different limit.
+  These values assume a 2 GB memory limit: set it in the database's resource limits. Adjust the values if you choose a different limit.
 - Do not make it publicly available. Note its internal URL: the backend uses its host name.
 
 #### Backend
 
 - Add a **Docker Image** app: `ghcr.io/acme/acme-crm-backend`, tag `latest`.
 - Exposed port: `8080`. Give it no domain: only the frontend talks to it.
+- Network alias: set a fixed alias, e.g. `acme-crm-backend`. The frontend reaches the backend through it, so it must stay the same across redeploys. Make it unique among everything on the `coolify` network.
 - Environment variables: paste [`.env.production.example`](../.env.production.example) in the Developer view and fill in every value (see [Environment variables](#environment-variables)).
 - Healthcheck: path `/actuator/health/readiness`, port `8081`, start period 60 s. The management port is internal only.
 
@@ -58,7 +59,8 @@ Create the three resources below in the same Coolify project and environment, on
 - Add a **Docker Image** app: `ghcr.io/acme/acme-crm-frontend`, tag `latest`.
 - Exposed port: `80`.
 - Domain: `https://crm.acme.com`. Coolify's proxy obtains the certificate. Create a DNS A record that maps the domain to the server's public IP first.
-- Environment variable: `BACKEND_UPSTREAM`, the backend container's name and port, e.g. `<backend-container>:8080`. The frontend Caddy forwards `/api/*` there. Nothing checks it at startup: if it is missing, the site loads but every `/api` call fails with a 502.
+- Environment variable: `BACKEND_UPSTREAM`, the backend's network alias and port, e.g. `acme-crm-backend:8080`. The frontend Caddy forwards `/api/*` there. Nothing checks it at startup: if it is missing, the site loads but every `/api` call fails with a 502.
+- After the first deploy, check that the name resolves and stays stable: open the frontend's terminal in Coolify and run `wget -S -O /dev/null http://acme-crm-backend:8080/`. Any HTTP status, even 401 or 404, shows the alias resolves. You can also run `docker network inspect coolify` on the server and look for the alias. Redeploy the backend once and check again.
 
 ### Environment variables
 
