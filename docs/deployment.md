@@ -85,7 +85,7 @@ Create the three resources below on the same server and the same destination (th
 - Domain: `https://crm.acme.com/api`, the frontend's domain followed by `/api`.
 - **Strip Prefixes: off.** Coolify turns it on by default when a domain has a path. The backend serves its routes under `/api/v1`, so with it on every API call fails.
 - **Gzip compression: on.** The frontend no longer sees API responses, so this is the only thing that compresses them.
-- Environment variables: paste [`.env.production.example`](../.env.production.example) in the Developer view and fill in every value (see [Environment variables](#environment-variables)).
+- Environment variables: paste [`.env.production.example`](../backend/.env.production.example) in the Developer view and fill in every value (see [Environment variables](#environment-variables)).
 - Healthcheck: path `/actuator/health/readiness`, port `8081`, start period 60 s.
 
 #### Frontend
@@ -104,7 +104,7 @@ Create the three resources below on the same server and the same destination (th
 
 ## Environment variables
 
-The backend reads these, from [`.env.production.example`](../.env.production.example). Keep a filled-in copy out of git: `.env.production` is ignored.
+The backend reads these, from [`.env.production.example`](../backend/.env.production.example). Keep a filled-in copy out of git: `.env.production` is ignored.
 
 | Variable | Value |
 |---|---|
