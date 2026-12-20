@@ -15,6 +15,7 @@ concurrency:
 
 jobs:
   backend:
+    name: test / backend
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,6 +32,7 @@ jobs:
       - run: ./mvnw -B verify
 
   frontend:
+    name: test / frontend
     runs-on: ubuntu-latest
     defaults:
       run:
